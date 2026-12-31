@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092319">
+<title>Deenly — Islamic Companion</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#092319">
+<link rel="manifest" href="manifest.json">
+
+<style>
+:root {
+  --bg:#081b13;
+  --panel:#102b20;
+  --panel2:#163829;
+  --gold:#e5bd65;
+  --green:#16a36b;
+  --white:#f5f5ed;
+  --muted:#a9b9ae;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#092319ee;
+  border-bottom:1px solid #244a36;
+  padding:15px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+header small { color:var(--muted); }
+main {
+  max-width:850px;
+  margin:auto;
+  padding:18px 15px 110px;
+}
+.page { display:none; }
+.page.active { display:block; }
+h1 { font-size:27px; }
+h2 { font-size:20px; }
+.gold { color:var(--gold); }
+.muted { color:var(--muted); }
+.hero {
+  background:linear-gradient(140deg,#174c34,#0d291d);
+  padding:27px 22px;
+  border:1px solid #386344;
+  border-radius:22px;
+  margin-bottom:18px;
+}
+.hero h1 { font-size:30px; }
+.card {
+  background:var(--panel);
+  border:1px solid #254b37;
+  border-radius:17px;
+  padding:17px;
+  margin:14px 0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+button,select,input { font:inherit; border-radius:11px; }
+button {
+  background:var(--panel2);
+  color:var(--white);
+  border:1px solid #386344;
+  padding:13px;
+  cursor:pointer;
+}
+button:active { transform:scale(.98); }
+button.gold-btn {
+  background:var(--gold);
+  color:#14251b;
+  font-weight:bold;
+  border:0;
+}
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+input,select {
+  width:100%;
+  padding:13px;
+  background:#07170f;
+  color:white;
+  border:1px solid #41614b;
+  margin:7px 0;
+}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:10;
+  background:#092319f5;
+  border-top:1px solid #31513c;
+  display:flex;
+  justify-content:space-around;
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+nav button {
+  border:0;
+  background:transparent;
+  padding:9px 5px;
+  font-size:12px;
+  color:var(--muted);
+  min-width:0;
+}
+nav button.active { color:var(--gold); }
+.arabic {
+  font-family:"Times New Roman",serif;
+  font-size:29px;
+  line-height:2;
+  text-align:right;
+  direction:rtl;
+}
+.ayah {
+  padding:18px 4px;
+  border-bottom:1px solid #31513c;
+}
+.ayah-number { color:var(--gold); font-size:13px; }
+.translation {
+  color:#d6e0d7;
+  line-height:1.8;
+  font-size:15px;
+}
+.audio-label {
+  color:var(--gold);
+  font-size:13px;
+  margin-top:15px;
+}
+.audio-player {
+  display:block;
+  width:100%;
+  margin:8px 0 12px;
+  height:42px;
+}
+.counter {
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  display:block;
+  margin:20px auto;
+  background:linear-gradient(145deg,#176b45,#0c3826);
+  border:4px solid var(--gold);
+  font-size:27px;
+  font-weight:bold;
+}
+.big {
+  text-align:center;
+  color:var(--gold);
+  font-size:55px;
+  font-weight:bold;
+}
+.status { color:var(--gold); font-size:14px; line-height:1.7; }
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:25px 5px;
+  font-size:12px;
+}
+
+/* PRAYER FOCUS */
+.focus-hero {
+  background:linear-gradient(140deg,#174c34,#092319);
+  border:1px solid #b18c43;
+  border-radius:20px;
+  padding:22px;
+  text-align:center;
+}
+.focus-icon {
+  font-size:48px;
+  margin:5px;
+}
+.app-option {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  margin:9px 0;
+  background:#0b2117;
+  border:1px solid #31513c;
+  border-radius:13px;
+}
+.app-option input {
+  width:21px;
+  height:21px;
+  margin:0;
+  accent-color:var(--green);
+}
+.app-name {
+  flex:1;
+  font-weight:bold;
+}
+.app-emoji {
+  font-size:25px;
+}
+.focus-status {
+  text-align:center;
+  color:var(--gold);
+  font-weight:bold;
+  font-size:18px;
+}
+.focus-note {
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+}
+.focus-prayer {
+  display:inline-block;
+  padding:9px 15px;
+  margin:5px;
+  border:1px solid #386344;
+  border-radius:20px;
+  color:var(--gold);
+}
+@media(max-width:430px) {
+  nav button { font-size:10px; }
+  .hero h1 { font-size:26px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☪ DEENLY</div>
+  <small>Your Islamic Companion</small>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <p class="gold">ASSALAMU ALAIKUM</p>
+    <h1>Your Journey With Allah</h1>
+    <p class="muted">Your daily companion in faith.</p>
+    <p id="date" class="gold"></p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p class="muted">Daily Prayers</p>
+      <h2 id="homePrayer">0 / 5</h2>
+    </div>
+    <div class="card">
+      <p class="muted">Tasbeeh</p>
+      <h2 id="homeTasbeeh">0</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="gold">Today's Ayah</h2>
+    <p class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+    <p>Indeed, with hardship comes ease. (94:5)</p>
+  </div>
+
+  <div class="card">
+    <h2>Explore Deenly</h2>
+    <div class="grid">
+      <button onclick="go('quran')">📖 Quran</button>
+      <button onclick="go('prayer')">🕌 Prayer</button>
+      <button onclick="go('focus')">🔒 Prayer Focus</button>
+      <button onclick="go('qibla')">🧭 Qibla</button>
+      <button onclick="go('tasbeeh')">📿 Tasbeeh</button>
+      <button onclick="go('duas')">🤲 Duas</button>
+      <button onclick="go('hadith')">📚 Hadith</button>
+      <button onclick="go('calendar')">🌙 Calendar</button>
+      <button onclick="go('profile')">👤 Profile</button>
+    </div>
+  </div>
+</section>
+
+<section id="quran" class="page">
+  <h1 class="gold">📖 The Holy Quran</h1>
+  <div class="card">
+    <p class="muted">114 Surahs • Arabic • English • Pashto</p>
+    <p class="muted">Reciter: Abdul Rahman Al-Sudais</p>
+    <input id="quranSearch" placeholder="Search Surah..."
+      oninput="filterSurahs()">
+    <select id="surahSelect" onchange="loadSurah()">
+      <option value="">Loading Surahs...</option>
+    </select>
+    <p id="quranStatus" class="status">Connecting to Quran library...</p>
+  </div>
+  <div id="surahInfo" class="card"></div>
+  <div id="ayahContainer" class="card"></div>
+</section>
+
+<section id="prayer" class="page">
+  <h1 class="gold">🕌 Prayer Tracker</h1>
+  <div class="card">
+    <p class="muted">Mark each prayer when completed.</p>
+    <div id="prayerList"></div>
+    <h2 id="prayerProgress" class="gold">0 / 5</h2>
+    <button onclick="resetPrayers()">Reset Today</button>
+  </div>
+  <div class="card">
+    <h2>Prayer Times</h2>
+    <p class="muted">Automatic prayer times will be added in a future update.</p>
+  </div>
+</section>
+
+<!-- NEW PRAYER FOCUS PAGE -->
+<section id="focus" class="page">
+  <h1 class="gold">🔒 Prayer Focus</h1>
+
+  <div class="focus-hero">
+    <div class="focus-icon">🕌</div>
+    <h2>Protect Your Prayer Time</h2>
+    <p class="muted">
+      Take a break from distractions and give your time to prayer.
+    </p>
+    <p id="focusStatus" class="focus-status">Focus is OFF</p>
+    <p id="focusPrayerName" class="gold">No active prayer session</p>
+  </div>
+
+  <div class="card">
+    <h2 class="gold">1. Choose Your Apps</h2>
+    <p class="muted">Select the apps you want Prayer Focus to restrict in a future native version.</p>
+
+    <label class="app-option">
+      <span class="app-emoji">🎵</span>
+      <span class="app-name">TikTok</span>
+      <input type="checkbox" class="focus-app" value="TikTok">
+    </label>
+
+    <label class="app-option">
+      <span class="app-emoji">📸</span>
+      <span class="app-name">Instagram</span>
+      <input type="checkbox" class="focus-app" value="Instagram">
+    </label>
+
+    <label class="app-option">
+      <span class="app-emoji">▶️</span>
+      <span class="app-name">YouTube</span>
+      <input type="checkbox" class="focus-app" value="YouTube">
+    </label>
+
+    <label class="app-option">
+      <span class="app-emoji">👥</span>
+      <span class="app-name">Facebook</span>
+      <input type="checkbox" class="focus-app" value="Facebook">
+    </label>
+
+    <label class="app-option">
+      <span class="app-emoji">🎮</span>
+      <span class="app-name">Games</span>
+      <input type="checkbox" class="focus-app" value="Games">
+    </label>
+
+    <label class="app-option">
+      <span class="app-emoji">💬</span>
+      <span class="app-name">Other apps</span>
+      <input type="checkbox" class="focus-app" value="Other apps">
+    </label>
+
+    <button class="gold-btn" style="width:100%;margin-top:12px"
+      onclick="saveFocusApps()">Save Selected Apps</button>
+
+    <p id="appSaveStatus" class="status"></p>
+  </div>
+
+  <div class="card">
+    <h2 class="gold">2. Choose Prayer</h2>
+    <p class="muted">Choose the prayer for your focus session.</p>
+    <select id="focusPrayer">
+      <option value="Fajr">Fajr</option>
+      <option value="Dhuhr">Dhuhr</option>
+      <option value="Asr">Asr</option>
+      <option value="Maghrib">Maghrib</option>
+      <option value="Isha">Isha</option>
+    </select>
+
+    <p class="muted">Focus session duration</p>
+    <select id="focusDuration">
+      <option value="15">15 minutes</option>
+      <option value="20" selected>20 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="45">45 minutes</option>
+      <option value="60">60 minutes</option>
+    </select>
+
+    <button class="gold-btn" style="width:100%"
+      onclick="startFocus()">Start Prayer Focus</button>
+  </div>
+
+  <div class="card">
+    <h2 class="gold">3. Your Prayer Session</h2>
+    <p id="focusTimer" class="big">--:--</p>
+    <p id="focusMessage" class="muted" style="text-align:center">
+      Your focus session has not started.
+    </p>
+
+    <button class="gold-btn" id="prayedButton"
+      style="width:100%" onclick="finishFocus()" disabled>
+      ✓ I've Prayed
+    </button>
+
+    <p class="focus-note">
+      Tapping this button records your prayer confirmation and ends your focus session.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 class="gold">Today's Focus</h2>
+    <p id="focusHistory" class="muted">No completed focus sessions yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Important Information</h2>
+    <p class="focus-note">
+      This is the first Deenly Prayer Focus prototype. It saves your selected apps and sessions, but a website cannot actually block TikTok, Instagram, or other apps on your phone. Real app restrictions will be developed using native Android and iOS features with user permission.
+    </p>
+  </div>
+</section>
+
+<section id="qibla" class="page">
+  <h1 class="gold">🧭 Qibla Direction</h1>
+  <div class="card">
+    <h2>Find the Qibla</h2>
+    <p>Qibla compass feature is coming soon.</p>
+    <p class="arabic" style="text-align:center">الْكَعْبَة</p>
+    <p class="muted">
+      A working compass needs your device location and orientation sensors.
+    </p>
+  </div>
+</section>
+
+<section id="tasbeeh" class="page">
+  <h1 class="gold">📿 Digital Tasbeeh</h1>
+  <div class="card">
+    <p class="arabic" style="text-align:center">سُبْحَانَ اللَّهِ</p>
+    <div class="big" id="count">0</div>
+    <button class="counter" onclick="addCount()">TAP</button>
+    <button style="width:100%" onclick="resetCount()">Reset Counter</button>
+  </div>
+</section>
+
+<section id="duas" class="page">
+  <h1 class="gold">🤲 Daily Duas</h1>
+  <div class="card">
+    <p class="arabic">رَبِّ زِدْنِي عِلْمًا</p>
+    <p>My Lord, increase me in knowledge. (20:114)</p>
+  </div>
+  <div class="card">
+    <p class="arabic">
+      رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً
+    </p>
+    <p>Our Lord, give us good in this world and the Hereafter. (2:201)</p>
+  </div>
+  <div class="card">
+    <p class="arabic">رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا</p>
+    <p>Our Lord, forgive us our sins. (3:147)</p>
+  </div>
+</section>
+
+<section id="hadith" class="page">
+  <h1 class="gold">📚 Hadith</h1>
+  <div class="card">
+    <h2>Knowledge</h2>
+    <p>Seeking beneficial knowledge is an important part of a Muslim's life.</p>
+    <p class="muted">A verified Hadith collection will be added in a future update.</p>
+  </div>
+</section>
+
+<section id="calendar" class="page">
+  <h1 class="gold">🌙 Deenly Calendar</h1>
+  <p class="muted">Three calendars. One beautiful journey.</p>
+
+  <div class="card">
+    <h2>🌍 Gregorian Calendar</h2>
+    <h2 id="gregorianDate" class="gold"></h2>
+    <p class="muted">International calendar</p>
+  </div>
+
+  <div class="card">
+    <h2>🕌 Islamic Hijri Calendar</h2>
+    <h2 id="hijriDate" class="gold"></h2>
+    <p class="muted">Islamic lunar calendar</p>
+  </div>
+
+  <div class="card">
+    <h2>🇦🇫 Afghan Solar Hijri Calendar</h2>
+    <h2 id="solarDate" class="gold"></h2>
+    <p class="muted">هجري شمسي — افغانستان</p>
+  </div>
+</section>
+</section>
+
+<section id="profile" class="page">
+  <h1 class="gold">👤 About Deenly</h1>
+  <div class="card">
+    <h2>Deenly Islamic Companion</h2>
+    <p>English • Pashto • Arabic</p>
+    <p>Emerald Green & Gold Edition</p>
+  </div>
+  <div class="card">
+    <h2>Created by</h2>
+    <h2 class="gold">BILAL x Ameen</h2>
+    <p>Kandahar Afghanistan 🇦🇫</p>
+  </div>
+</section>
+
+<footer>DEENLY • A daily companion in faith</footer>
+</main>
+
+<nav>
+  <button class="active" onclick="go('home',this)">🏠 Home</button>
+  <button onclick="go('quran',this)">📖 Quran</button>
+  <button onclick="go('prayer',this)">🕌 Prayer</button>
+  <button onclick="go('tasbeeh',this)">📿 Tasbeeh</button>
+  <button onclick="go('profile',this)">👤 Profile</button>
+</nav>
+
+<script>
+"use strict";
+
+// NAVIGATION
+function go(id, btn) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const page = document.getElementById(id);
+  if (!page) return;
+
+  page.classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  if (btn) btn.classList.add("active");
+
+  window.scrollTo(0, 0);
+
+  if (id === "quran" && !surahsLoaded) startQuran();
+}
+
+// DATE
+function updateDate() {
+  const now = new Date();
+  const dateText = now.toLocaleDateString("en", {
+    weekday:"long",
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+  });
+
+  document.getElementById("date").textContent = dateText;
+  document.getElementById("gregorianDate").textContent = dateText;
+}
+updateDate();
+
+// PRAYER TRACKER
+const prayers = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+
+let prayerState = JSON.parse(
+  localStorage.getItem("deenlyPrayers") || "{}"
+);
+
+function renderPrayers() {
+  const list = document.getElementById("prayerList");
+  list.innerHTML = "";
+
+  prayers.forEach(name => {
+    const label = document.createElement("label");
+    label.style.display = "block";
+    label.style.padding = "12px 0";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.style.width = "auto";
+    checkbox.checked = !!prayerState[name];
+
+    checkbox.addEventListener("change", () => {
+      prayerState[name] = checkbox.checked;
+      localStorage.setItem("deenlyPrayers", JSON.stringify(prayerState));
+      renderPrayers();
+    });
+
+    label.append(checkbox, document.createTextNode("  " + name));
+    list.appendChild(label);
+  });
+
+  const total = prayers.filter(name => prayerState[name]).length;
+  document.getElementById("prayerProgress").textContent = total + " / 5";
+  document.getElementById("homePrayer").textContent = total + " / 5";
+}
+
+function resetPrayers() {
+  prayerState = {};
+  localStorage.setItem("deenlyPrayers", "{}");
+  renderPrayers();
+}
+renderPrayers();
+
+// TASBEEH
+let count = Number(localStorage.getItem("deenlyCount") || 0);
+
+function updateCount() {
+  document.getElementById("count").textContent = count;
+  document.getElementById("homeTasbeeh").textContent = count;
+  localStorage.setItem("deenlyCount", String(count));
+}
+
+function addCount() {
+  count++;
+  updateCount();
+}
+
+function resetCount() {
+  count = 0;
+  updateCount();
+}
+updateCount();
+
+// PRAYER FOCUS
+const focusApps = ["TikTok","Instagram","YouTube","Facebook","Games","Other apps"];
+
+let selectedFocusApps = JSON.parse(
+  localStorage.getItem("deenlyFocusApps") || "[]"
+);
+
+let focusSession = JSON.parse(
+  localStorage.getItem("deenlyFocusSession") || "null"
+);
+
+let focusHistory = JSON.parse(
+  localStorage.getItem("deenlyFocusHistory") || "[]"
+);
+
+let focusInterval = null;
+
+function renderFocusApps() {
+  document.querySelectorAll(".focus-app").forEach(input => {
+    input.checked = selectedFocusApps.includes(input.value);
+  });
+}
+
+function saveFocusApps() {
+  selectedFocusApps = Array.from(
+    document.querySelectorAll(".focus-app:checked")
+  ).map(input => input.value);
+
+  localStorage.setItem(
+    "deenlyFocusApps",
+    JSON.stringify(selectedFocusApps)
+  );
+
+  document.getElementById("appSaveStatus").textContent =
+    selectedFocusApps.length
+      ? selectedFocusApps.length + " apps saved successfully!"
+      : "No apps selected yet.";
+}
+
+function renderFocus() {
+  const status = document.getElementById("focusStatus");
+  const prayerName = document.getElementById("focusPrayerName");
+  const message = document.getElementById("focusMessage");
+  const prayedButton = document.getElementById("prayedButton");
+
+  if (!focusSession) {
+    status.textContent = "Focus is OFF";
+    prayerName.textContent = "No active prayer session";
+    message.textContent = "Your focus session has not started.";
+    document.getElementById("focusTimer").textContent = "--:--";
+    prayedButton.disabled = true;
+    return;
+  }
+
+  status.textContent = "FOCUS SESSION ACTIVE";
+  prayerName.textContent = focusSession.prayer + " Prayer";
+  message.textContent =
+    "Your selected apps are marked for restriction in the future native version.";
+
+  prayedButton.disabled = false;
+  updateFocusTimer();
+}
+
+function startFocus() {
+  if (selectedFocusApps.length === 0) {
+    alert("Please select and save at least one app first.");
+    return;
+  }
+
+  const prayer = document.getElementById("focusPrayer").value;
+  const minutes = Number(
+    document.getElementById("focusDuration").value
+  );
+
+  focusSession = {
+    prayer: prayer,
+    startedAt: Date.now(),
+    endsAt: Date.now() + minutes * 60 * 1000,
+    minutes: minutes
+  };
+
+  localStorage.setItem(
+    "deenlyFocusSession",
+    JSON.stringify(focusSession)
+  );
+
+  renderFocus();
+  startFocusClock();
+}
+
+function updateFocusTimer() {
+  if (!focusSession) return;
+
+  const remaining = Math.max(
+    0,
+    focusSession.endsAt - Date.now()
+  );
+
+  const minutes = Math.floor(remaining / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById("focusTimer").textContent =
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
+
+  if (remaining <= 0) {
+    document.getElementById("focusMessage").textContent =
+      "Your planned focus time has ended. You can still confirm your prayer.";
+    clearInterval(focusInterval);
+  }
+}
+
+function startFocusClock() {
+  clearInterval(focusInterval);
+  updateFocusTimer();
+  focusInterval = setInterval(updateFocusTimer, 1000);
+}
+
+function finishFocus() {
+  if (!focusSession) return;
+
+  const completedPrayer = focusSession.prayer;
+
+  prayerState[completedPrayer] = true;
+
+  localStorage.setItem(
+    "deenlyPrayers",
+    JSON.stringify(prayerState)
+  );
+
+  focusHistory.unshift({
+    prayer: completedPrayer,
+    date: new Date().toLocaleDateString(),
+    time: new Date().toLocaleTimeString()
+  });
+
+  focusHistory = focusHistory.slice(0, 30);
+
+  localStorage.setItem(
+    "deenlyFocusHistory",
+    JSON.stringify(focusHistory)
+  );
+
+  focusSession = null;
+
+  localStorage.removeItem("deenlyFocusSession");
+
+  clearInterval(focusInterval);
+
+  renderPrayers();
+  renderFocus();
+  renderFocusHistory();
+
+  alert("Alhamdulillah! Your prayer confirmation has been saved.");
+}
+
+function renderFocusHistory() {
+  const history = document.getElementById("focusHistory");
+
+  if (!focusHistory.length) {
+    history.textContent = "No completed focus sessions yet.";
+    return;
+  }
+
+  history.innerHTML = "";
+
+  focusHistory.forEach(item => {
+    const row = document.createElement("p");
+    row.textContent =
+      "✓ " + item.prayer + " — " + item.date + " at " + item.time;
+    history.appendChild(row);
+  });
+}
+
+renderFocusApps();
+renderFocus();
+renderFocusHistory();
+
+if (focusSession) startFocusClock();
+
+// QURAN READER
+const API = "https://api.alquran.cloud/v1";
+
+let surahsLoaded = false;
+let allSurahs = [];
+let sudaisEdition = null;
+let currentAudio = null;
+
+async function apiGet(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Network error: " + response.status);
+  }
+
+  const result = await response.json();
+
+  if (result.code !== 200) {
+    throw new Error("Quran service error");
+  }
+
+  return result.data;
+}
+
+async function getSudaisEdition() {
+  if (sudaisEdition) return sudaisEdition;
+
+  const editions = await apiGet(API + "/edition?format=audio");
+
+  const match = editions.find(item => {
+    const name = (item.englishName || "") + " " +
+                 (item.identifier || "");
+    return /sudais/i.test(name);
+  });
+
+  if (!match) {
+    throw new Error("Sudais audio edition was not found.");
+  }
+
+  sudaisEdition = match.identifier;
+  return sudaisEdition;
+}
+
+async function startQuran() {
+  const status = document.getElementById("quranStatus");
+  const select = document.getElementById("surahSelect");
+
+  status.textContent = "Loading all Surahs...";
+
+  try {
+    allSurahs = await apiGet(API + "/surah");
+    select.innerHTML = "";
+
+    allSurahs.forEach(surah => {
+      const option = document.createElement("option");
+      option.value = surah.number;
+      option.textContent =
+        surah.number + ". " + surah.englishName +
+        " — " + surah.name;
+      select.appendChild(option);
+    });
+
+    surahsLoaded = true;
+    status.textContent = "114 Surahs loaded successfully!";
+    await loadSurah();
+
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "Unable to connect. Check your internet and press Retry.";
+
+    const retry = document.createElement("button");
+    retry.textContent = "Retry";
+    retry.className = "gold-btn";
+    retry.onclick = startQuran;
+    status.appendChild(document.createElement("br"));
+    status.appendChild(retry);
+  }
+}
+
+async function loadSurah() {
+  const number = document.getElementById("surahSelect").value;
+  const status = document.getElementById("quranStatus");
+  const info = document.getElementById("surahInfo");
+  const container = document.getElementById("ayahContainer");
+
+  if (!number) return;
+
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+
+  status.textContent = "Loading Surah and translations...";
+  info.textContent = "";
+  container.textContent = "";
+
+  try {
+    const editions = await apiGet(
+      API + "/surah/" + number +
+      "/editions/quran-uthmani,en.sahih,ps.abdulwali"
+    );
+
+    const arabic = editions[0];
+    const english = editions[1];
+    const pashto = editions[2];
+
+    let audioAyahs = [];
+
+    try {
+      status.textContent = "Finding Sheikh Al-Sudais recitation...";
+      const audioEdition = await getSudaisEdition();
+
+      const audioData = await apiGet(
+        API + "/surah/" + number + "/" +
+        encodeURIComponent(audioEdition)
+      );
+
+      audioAyahs = audioData.ayahs || [];
+    } catch (audioError) {
+      console.warn("Audio unavailable:", audioError);
+    }
+
+    const title = document.createElement("h2");
+    title.className = "gold";
+    title.textContent = arabic.englishName;
+
+    const arabicName = document.createElement("p");
+    arabicName.className = "arabic";
+    arabicName.textContent = arabic.name;
+
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      arabic.englishNameTranslation + " • " +
+      arabic.numberOfAyahs + " Ayahs • " +
+      arabic.revelationType;
+
+    info.append(title, arabicName, details);
+
+    arabic.ayahs.forEach((ayah, index) => {
+      const verse = document.createElement("div");
+      verse.className = "ayah";
+
+      const numberText = document.createElement("p");
+      numberText.className = "ayah-number";
+      numberText.textContent = "Ayah " + ayah.numberInSurah;
+
+      const arabicText = document.createElement("p");
+      arabicText.className = "arabic";
+      arabicText.textContent = ayah.text;
+
+      const translation = document.createElement("p");
+      translation.className = "translation";
+      translation.textContent = english.ayahs[index].text;
+
+      const pashtoText = document.createElement("p");
+      pashtoText.className = "translation";
+      pashtoText.style.direction = "rtl";
+      pashtoText.style.textAlign = "right";
+      pashtoText.textContent = pashto.ayahs[index].text;
+
+      verse.append(
+        numberText,
+        arabicText,
+        translation,
+        pashtoText
+      );
+
+      const audioAyah = audioAyahs[index];
+
+      if (audioAyah && audioAyah.audio) {
+        const audioLabel = document.createElement("p");
+        audioLabel.className = "audio-label";
+        audioLabel.textContent =
+          "🎧 Sheikh Abdul Rahman Al-Sudais";
+
+        const audio = document.createElement("audio");
+        audio.className = "audio-player";
+        audio.controls = true;
+        audio.preload = "none";
+        audio.src = audioAyah.audio;
+
+        audio.addEventListener("play", () => {
+          if (currentAudio && currentAudio !== audio) {
+            currentAudio.pause();
+          }
+          currentAudio = audio;
+        });
+
+        audio.addEventListener("error", () => {
+          audioLabel.textContent =
+            "Audio could not load. Check your internet.";
+        });
+
+        verse.append(audioLabel, audio);
+      } else {
+        const unavailable = document.createElement("p");
+        unavailable.className = "muted";
+        unavailable.textContent = "Audio unavailable for this Ayah.";
+        verse.appendChild(unavailable);
+      }
+
+      container.appendChild(verse);
+    });
+
+    status.textContent = audioAyahs.length
+      ? "Surah loaded • Arabic • English • Pashto • Audio ready!"
+      : "Text loaded. Audio is currently unavailable.";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "Could not load this Surah. Check your internet and retry.";
+
+    const retry = document.createElement("button");
+    retry.textContent = "Retry Surah";
+    retry.onclick = loadSurah;
+    status.appendChild(document.createElement("br"));
+    status.appendChild(retry);
+  }
+}
+
+function filterSurahs() {
+  const search = document
+    .getElementById("quranSearch")
+    .value.toLowerCase();
+
+  const select = document.getElementById("surahSelect");
+
+  Array.from(select.options).forEach(option => {
+    option.hidden =
+      !option.textContent.toLowerCase().includes(search);
+  });
+}
+
+startQuran();
+
+// SERVICE WORKER
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log("Service worker:", error));
+  });
+}
+</script>
+
+</body>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('Deenly is ready!'))
+      .catch(error => console.log('Service worker error:', error));
+  });
+}
+</script>
+</html>
