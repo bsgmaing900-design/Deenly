@@ -2,1071 +2,961 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#092319">
-<title>Deenly — Islamic Companion</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#092319">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a12">
+<meta name="description" content="Deenly — Your daily companion in faith.">
+<title>Deenly Premium — Islamic Companion</title>
 <link rel="manifest" href="manifest.json">
 
 <style>
-:root {
-  --bg:#081b13;
-  --panel:#102b20;
-  --panel2:#163829;
-  --gold:#e5bd65;
-  --green:#16a36b;
-  --white:#f5f5ed;
-  --muted:#a9b9ae;
+:root{
+--bg:#06150f;--panel:#102b20;--panel2:#173b2a;
+--gold:#f1cd78;--green:#20c887;--white:#fffdf5;
+--muted:#a9b9ae;--border:rgba(241,205,120,.2)
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;color:var(--white);
+background:radial-gradient(ellipse at 50% -15%,#20563b,transparent 55%),var(--bg);
+background-attachment:fixed;
+font-family:Arial,Helvetica,sans-serif;min-height:100vh
 }
-header {
-  position:sticky;
-  top:0;
-  z-index:5;
-  background:#092319ee;
-  border-bottom:1px solid #244a36;
-  padding:15px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+button,input,select{font:inherit}
+button{
+color:var(--white);background:var(--panel2);
+border:1px solid var(--border);padding:12px 15px;
+border-radius:14px;cursor:pointer;transition:.2s
 }
-.logo {
-  color:var(--gold);
-  font-size:25px;
-  font-weight:bold;
-  letter-spacing:2px;
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.gold-btn{
+background:linear-gradient(120deg,#ffe5a0,#d7a943);
+color:#102419;border:0;font-weight:bold
 }
-header small { color:var(--muted); }
-main {
-  max-width:850px;
-  margin:auto;
-  padding:18px 15px 110px;
+input,select{
+width:100%;color:white;background:#07170f;
+border:1px solid #41614b;padding:13px;
+border-radius:12px;margin:7px 0
 }
-.page { display:none; }
-.page.active { display:block; }
-h1 { font-size:27px; }
-h2 { font-size:20px; }
-.gold { color:var(--gold); }
-.muted { color:var(--muted); }
-.hero {
-  background:linear-gradient(140deg,#174c34,#0d291d);
-  padding:27px 22px;
-  border:1px solid #386344;
-  border-radius:22px;
-  margin-bottom:18px;
+input[type=checkbox]{width:auto;accent-color:var(--green)}
+header{
+position:sticky;top:0;z-index:20;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 18px;background:#051810ed;
+border-bottom:1px solid var(--border);backdrop-filter:blur(20px)
 }
-.hero h1 { font-size:30px; }
-.card {
-  background:var(--panel);
-  border:1px solid #254b37;
-  border-radius:17px;
-  padding:17px;
-  margin:14px 0;
+.logo{
+font-size:25px;font-weight:900;letter-spacing:3px;
+background:linear-gradient(90deg,#fff1b8,#d6a83e,#fff0b0);
+-webkit-background-clip:text;background-clip:text;color:transparent
 }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+header small{color:var(--muted);font-size:11px}
+main{max-width:900px;margin:auto;padding:18px 15px 115px}
+.page{display:none}
+.page.active{display:block;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:27px}h2{font-size:20px}
+.gold{color:var(--gold)}.muted{color:var(--muted)}
+.hero{
+position:relative;overflow:hidden;padding:28px 22px;margin-bottom:18px;
+border:1px solid #f1cd7870;border-radius:27px;
+background:radial-gradient(circle at 85% 15%,#e5bd6533,transparent 35%),linear-gradient(145deg,#1c6845,#092319 75%);
+box-shadow:0 15px 45px #0004
 }
-button,select,input { font:inherit; border-radius:11px; }
-button {
-  background:var(--panel2);
-  color:var(--white);
-  border:1px solid #386344;
-  padding:13px;
-  cursor:pointer;
+.hero:after{content:"☪";position:absolute;right:16px;top:5px;font-size:100px;color:#f1cd781c;animation:moon 5s ease-in-out infinite}
+@keyframes moon{50%{transform:rotate(12deg) scale(1.08)}}
+.hero h1{font-size:30px;max-width:80%}
+.card{
+padding:17px;margin:14px 0;border:1px solid var(--border);
+border-radius:21px;background:linear-gradient(145deg,#163829ed,#091f15f5);
+box-shadow:0 10px 30px #0003;backdrop-filter:blur(12px)
 }
-button:active { transform:scale(.98); }
-button.gold-btn {
-  background:var(--gold);
-  color:#14251b;
-  font-weight:bold;
-  border:0;
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid button{min-height:55px}
+.stat{font-size:27px;color:var(--gold);font-weight:bold}
+.status{color:var(--gold);font-size:13px;line-height:1.7}
+.arabic{font-family:"Times New Roman",serif;font-size:30px;line-height:2;text-align:right;direction:rtl}
+.translation{color:#d6e0d7;line-height:1.8;font-size:15px}
+.ayah{padding:16px 3px;border-bottom:1px solid #31513c}
+.ayah-number{color:var(--gold);font-size:13px}
+.audio-player{width:100%;height:42px;margin:8px 0}
+.ayah-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ayah-actions button{font-size:12px;padding:8px 10px}
+.counter{
+display:block;width:190px;height:190px;margin:20px auto;
+border-radius:50%;border:5px solid var(--gold);
+background:linear-gradient(145deg,#176b45,#0c3826);
+font-size:28px;font-weight:bold
 }
-button:disabled {
-  opacity:.45;
-  cursor:not-allowed;
+.big{text-align:center;color:var(--gold);font-size:52px;font-weight:bold}
+nav{
+position:fixed;z-index:30;bottom:0;left:0;right:0;
+display:flex;justify-content:space-around;
+padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+background:#051810f5;border-top:1px solid var(--border);backdrop-filter:blur(22px)
 }
-input,select {
-  width:100%;
-  padding:13px;
-  background:#07170f;
-  color:white;
-  border:1px solid #41614b;
-  margin:7px 0;
-}
-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:10;
-  background:#092319f5;
-  border-top:1px solid #31513c;
-  display:flex;
-  justify-content:space-around;
-  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
-}
-nav button {
-  border:0;
-  background:transparent;
-  padding:9px 5px;
-  font-size:12px;
-  color:var(--muted);
-  min-width:0;
-}
-nav button.active { color:var(--gold); }
-.arabic {
-  font-family:"Times New Roman",serif;
-  font-size:29px;
-  line-height:2;
-  text-align:right;
-  direction:rtl;
-}
-.ayah {
-  padding:18px 4px;
-  border-bottom:1px solid #31513c;
-}
-.ayah-number { color:var(--gold); font-size:13px; }
-.translation {
-  color:#d6e0d7;
-  line-height:1.8;
-  font-size:15px;
-}
-.audio-label {
-  color:var(--gold);
-  font-size:13px;
-  margin-top:15px;
-}
-.audio-player {
-  display:block;
-  width:100%;
-  margin:8px 0 12px;
-  height:42px;
-}
-.counter {
-  width:190px;
-  height:190px;
-  border-radius:50%;
-  display:block;
-  margin:20px auto;
-  background:linear-gradient(145deg,#176b45,#0c3826);
-  border:4px solid var(--gold);
-  font-size:27px;
-  font-weight:bold;
-}
-.big {
-  text-align:center;
-  color:var(--gold);
-  font-size:55px;
-  font-weight:bold;
-}
-.status { color:var(--gold); font-size:14px; line-height:1.7; }
-footer {
-  text-align:center;
-  color:var(--muted);
-  padding:25px 5px;
-  font-size:12px;
-}
+nav button{background:transparent;border:0;color:var(--muted);font-size:11px;padding:9px 5px;min-width:0}
+nav button.active{color:var(--gold);text-shadow:0 0 15px #f1cd7880}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prayer-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #31513c}
+.prayer-row span{flex:1}
+.app-option{display:flex;align-items:center;gap:12px;padding:13px;margin:9px 0;background:#0b2117;border:1px solid #31513c;border-radius:13px}
+.app-option span:nth-child(2){flex:1}
+.focus-hero{background:linear-gradient(140deg,#174c34,#092319);border:1px solid #b18c43;border-radius:20px;padding:22px;text-align:center}
+.focus-icon{font-size:45px}
+.focus-note{font-size:12px;line-height:1.7;color:var(--muted)}
+.compass{width:245px;height:245px;max-width:80vw;margin:25px auto;border:5px solid var(--gold);border-radius:50%;position:relative;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle,#173b2a,#07170f)}
+.compass-needle{font-size:85px;color:var(--gold);transform-origin:center;transition:transform .3s}
+.compass-north{position:absolute;top:12px;color:var(--gold);font-weight:bold}
+.list-item{padding:13px 0;border-bottom:1px solid #31513c}
+.hadith-card{padding:16px 0;border-bottom:1px solid #31513c}
+.hadith-card p{line-height:1.8}
+footer{text-align:center;color:var(--muted);padding:25px 5px;font-size:12px}
+.hidden{display:none!important}
 
-/* PRAYER FOCUS */
-.focus-hero {
-  background:linear-gradient(140deg,#174c34,#092319);
-  border:1px solid #b18c43;
-  border-radius:20px;
-  padding:22px;
-  text-align:center;
+/* OPENING ANIMATION */
+#splash{
+position:fixed;inset:0;z-index:1000;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:radial-gradient(circle at center,#20563b,#06150f 70%);
+transition:opacity .8s ease,visibility .8s ease
 }
-.focus-icon {
-  font-size:48px;
-  margin:5px;
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-moon{font-size:76px;color:var(--gold);animation:splashGlow 2s infinite alternate}
+.splash-name{font-size:34px;font-weight:900;letter-spacing:8px;color:var(--gold);margin-top:15px}
+.splash-line{width:130px;height:2px;background:var(--gold);margin:20px;animation:lineGrow 1.5s ease infinite alternate}
+@keyframes splashGlow{to{transform:scale(1.15);text-shadow:0 0 35px #f1cd78}}
+@keyframes lineGrow{to{width:210px;opacity:.5}}
+
+/* FOCUS OVERLAY */
+#focusOverlay{
+position:fixed;inset:0;z-index:500;
+display:none;align-items:center;justify-content:center;
+padding:25px;background:#04130df5;text-align:center
 }
-.app-option {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:13px;
-  margin:9px 0;
-  background:#0b2117;
-  border:1px solid #31513c;
-  border-radius:13px;
-}
-.app-option input {
-  width:21px;
-  height:21px;
-  margin:0;
-  accent-color:var(--green);
-}
-.app-name {
-  flex:1;
-  font-weight:bold;
-}
-.app-emoji {
-  font-size:25px;
-}
-.focus-status {
-  text-align:center;
-  color:var(--gold);
-  font-weight:bold;
-  font-size:18px;
-}
-.focus-note {
-  font-size:12px;
-  line-height:1.7;
-  color:var(--muted);
-}
-.focus-prayer {
-  display:inline-block;
-  padding:9px 15px;
-  margin:5px;
-  border:1px solid #386344;
-  border-radius:20px;
-  color:var(--gold);
-}
-@media(max-width:430px) {
-  nav button { font-size:10px; }
-  .hero h1 { font-size:26px; }
-}
+#focusOverlay.show{display:flex}
+.overlay-content{max-width:420px}
+.overlay-moon{font-size:65px;color:var(--gold)}
+.overlay-timer{font-size:55px;color:var(--gold);font-weight:bold}
+@media(max-width:430px){nav button{font-size:10px}.hero h1{font-size:26px}.arabic{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 
 <body>
 
+<div id="splash">
+<div class="splash-moon">☪</div>
+<div class="splash-name">DEENLY</div>
+<div class="splash-line"></div>
+<p class="gold">Your Daily Companion In Faith</p>
+</div>
+
+<div id="focusOverlay">
+<div class="overlay-content">
+<div class="overlay-moon">☪</div>
+<h1 class="gold">Salah Focus Mode</h1>
+<h2 id="overlayPrayer">Prayer Time</h2>
+<p>Pause distractions. Give your time to Allah.</p>
+<div class="overlay-timer" id="overlayTimer">20:00</div>
+<p class="muted">When you have completed your prayer, confirm below.</p>
+<button class="gold-btn" style="width:100%" onclick="finishFocus()">✓ I've Prayed</button>
+<button style="width:100%;margin-top:10px" onclick="hideFocusOverlay()">Minimize focus screen</button>
+</div>
+</div>
+
 <header>
-  <div class="logo">☪ DEENLY</div>
-  <small>Your Islamic Companion</small>
+<div class="logo">☪ DEENLY</div>
+<small>Your Islamic Companion</small>
 </header>
 
 <main>
 
+<!-- HOME -->
 <section id="home" class="page active">
-  <div class="hero">
-    <p class="gold">ASSALAMU ALAIKUM</p>
-    <h1>Your Journey With Allah</h1>
-    <p class="muted">Your daily companion in faith.</p>
-    <p id="date" class="gold"></p>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <p class="muted">Daily Prayers</p>
-      <h2 id="homePrayer">0 / 5</h2>
-    </div>
-    <div class="card">
-      <p class="muted">Tasbeeh</p>
-      <h2 id="homeTasbeeh">0</h2>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 class="gold">Today's Ayah</h2>
-    <p class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
-    <p>Indeed, with hardship comes ease. (94:5)</p>
-  </div>
-
-  <div class="card">
-    <h2>Explore Deenly</h2>
-    <div class="grid">
-      <button onclick="go('quran')">📖 Quran</button>
-      <button onclick="go('prayer')">🕌 Prayer</button>
-      <button onclick="go('focus')">🔒 Prayer Focus</button>
-      <button onclick="go('qibla')">🧭 Qibla</button>
-      <button onclick="go('tasbeeh')">📿 Tasbeeh</button>
-      <button onclick="go('duas')">🤲 Duas</button>
-      <button onclick="go('hadith')">📚 Hadith</button>
-      <button onclick="go('calendar')">🌙 Calendar</button>
-      <button onclick="go('profile')">👤 Profile</button>
-    </div>
-  </div>
+<div class="hero">
+<p class="gold">ASSALAMU ALAIKUM</p>
+<h1>Your Journey With Allah</h1>
+<p class="muted">Your daily companion in faith.</p>
+<p id="date" class="gold"></p>
+</div>
+<div class="grid">
+<div class="card"><p class="muted">Daily Prayers</p><div class="stat" id="homePrayer">0 / 5</div></div>
+<div class="card"><p class="muted">Tasbeeh</p><div class="stat" id="homeTasbeeh">0</div></div>
+</div>
+<div class="card">
+<h2 class="gold">Today's Ayah</h2>
+<p class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+<p>Indeed, with hardship comes ease. (94:5)</p>
+</div>
+<div class="card">
+<h2 class="gold">Today's Reminder</h2>
+<p>Remember Allah often, and let your heart find peace in His remembrance.</p>
+</div>
+<div class="card">
+<h2>Explore Deenly</h2>
+<div class="grid">
+<button onclick="go('quran')">📖 Quran</button>
+<button onclick="go('prayer')">🕌 Prayer</button>
+<button onclick="go('focus')">🔒 Prayer Focus</button>
+<button onclick="go('qibla')">🧭 Qibla</button>
+<button onclick="go('tasbeeh')">📿 Tasbeeh</button>
+<button onclick="go('duas')">🤲 Duas</button>
+<button onclick="go('hadith')">📚 Hadith</button>
+<button onclick="go('calendar')">🌙 Calendar</button>
+<button onclick="go('bookmarks')">🔖 Bookmarks</button>
+<button onclick="go('profile')">👤 Profile</button>
+</div>
+</div>
 </section>
 
+<!-- QURAN -->
 <section id="quran" class="page">
-  <h1 class="gold">📖 The Holy Quran</h1>
-  <div class="card">
-    <p class="muted">114 Surahs • Arabic • English • Pashto</p>
-    <p class="muted">Reciter: Abdul Rahman Al-Sudais</p>
-    <input id="quranSearch" placeholder="Search Surah..."
-      oninput="filterSurahs()">
-    <select id="surahSelect" onchange="loadSurah()">
-      <option value="">Loading Surahs...</option>
-    </select>
-    <p id="quranStatus" class="status">Connecting to Quran library...</p>
-  </div>
-  <div id="surahInfo" class="card"></div>
-  <div id="ayahContainer" class="card"></div>
+<h1 class="gold">📖 The Holy Quran</h1>
+<div class="card">
+<p class="muted">114 Surahs • Arabic • English • Pashto</p>
+<input id="quranSearch" placeholder="Search Surah..." oninput="filterSurahs()">
+<select id="surahSelect" onchange="loadSurah()"><option value="">Loading Surahs...</option></select>
+<p id="quranStatus" class="status">Connecting to Quran library...</p>
+<div class="row"><button onclick="loadSurah()">↻ Reload Surah</button><button onclick="go('bookmarks')">🔖 My Bookmarks</button></div>
+</div>
+<div id="surahInfo" class="card"></div>
+<div id="ayahContainer" class="card"></div>
 </section>
 
+<!-- PRAYER -->
 <section id="prayer" class="page">
-  <h1 class="gold">🕌 Prayer Tracker</h1>
-  <div class="card">
-    <p class="muted">Mark each prayer when completed.</p>
-    <div id="prayerList"></div>
-    <h2 id="prayerProgress" class="gold">0 / 5</h2>
-    <button onclick="resetPrayers()">Reset Today</button>
-  </div>
-  <div class="card">
-    <h2>Prayer Times</h2>
-    <p class="muted">Automatic prayer times will be added in a future update.</p>
-  </div>
+<h1 class="gold">🕌 Prayer Center</h1>
+<div class="card">
+<h2>Daily Prayer Tracker</h2>
+<p class="muted">Mark your prayers when completed.</p>
+<div id="prayerList"></div>
+<h2 id="prayerProgress" class="gold">0 / 5</h2>
+<button onclick="resetPrayers()">Reset Today's Prayers</button>
+</div>
+<div class="card">
+<h2 class="gold">Prayer Times</h2>
+<p class="muted">Allow location access to calculate prayer times for your area.</p>
+<button class="gold-btn" style="width:100%" onclick="getPrayerTimes()">Find My Prayer Times</button>
+<p id="prayerTimeStatus" class="status">Prayer times have not been loaded.</p>
+<div id="prayerTimes"></div>
+</div>
 </section>
 
-<!-- NEW PRAYER FOCUS PAGE -->
+<!-- FOCUS -->
 <section id="focus" class="page">
-  <h1 class="gold">🔒 Prayer Focus</h1>
-
-  <div class="focus-hero">
-    <div class="focus-icon">🕌</div>
-    <h2>Protect Your Prayer Time</h2>
-    <p class="muted">
-      Take a break from distractions and give your time to prayer.
-    </p>
-    <p id="focusStatus" class="focus-status">Focus is OFF</p>
-    <p id="focusPrayerName" class="gold">No active prayer session</p>
-  </div>
-
-  <div class="card">
-    <h2 class="gold">1. Choose Your Apps</h2>
-    <p class="muted">Select the apps you want Prayer Focus to restrict in a future native version.</p>
-
-    <label class="app-option">
-      <span class="app-emoji">🎵</span>
-      <span class="app-name">TikTok</span>
-      <input type="checkbox" class="focus-app" value="TikTok">
-    </label>
-
-    <label class="app-option">
-      <span class="app-emoji">📸</span>
-      <span class="app-name">Instagram</span>
-      <input type="checkbox" class="focus-app" value="Instagram">
-    </label>
-
-    <label class="app-option">
-      <span class="app-emoji">▶️</span>
-      <span class="app-name">YouTube</span>
-      <input type="checkbox" class="focus-app" value="YouTube">
-    </label>
-
-    <label class="app-option">
-      <span class="app-emoji">👥</span>
-      <span class="app-name">Facebook</span>
-      <input type="checkbox" class="focus-app" value="Facebook">
-    </label>
-
-    <label class="app-option">
-      <span class="app-emoji">🎮</span>
-      <span class="app-name">Games</span>
-      <input type="checkbox" class="focus-app" value="Games">
-    </label>
-
-    <label class="app-option">
-      <span class="app-emoji">💬</span>
-      <span class="app-name">Other apps</span>
-      <input type="checkbox" class="focus-app" value="Other apps">
-    </label>
-
-    <button class="gold-btn" style="width:100%;margin-top:12px"
-      onclick="saveFocusApps()">Save Selected Apps</button>
-
-    <p id="appSaveStatus" class="status"></p>
-  </div>
-
-  <div class="card">
-    <h2 class="gold">2. Choose Prayer</h2>
-    <p class="muted">Choose the prayer for your focus session.</p>
-    <select id="focusPrayer">
-      <option value="Fajr">Fajr</option>
-      <option value="Dhuhr">Dhuhr</option>
-      <option value="Asr">Asr</option>
-      <option value="Maghrib">Maghrib</option>
-      <option value="Isha">Isha</option>
-    </select>
-
-    <p class="muted">Focus session duration</p>
-    <select id="focusDuration">
-      <option value="15">15 minutes</option>
-      <option value="20" selected>20 minutes</option>
-      <option value="30">30 minutes</option>
-      <option value="45">45 minutes</option>
-      <option value="60">60 minutes</option>
-    </select>
-
-    <button class="gold-btn" style="width:100%"
-      onclick="startFocus()">Start Prayer Focus</button>
-  </div>
-
-  <div class="card">
-    <h2 class="gold">3. Your Prayer Session</h2>
-    <p id="focusTimer" class="big">--:--</p>
-    <p id="focusMessage" class="muted" style="text-align:center">
-      Your focus session has not started.
-    </p>
-
-    <button class="gold-btn" id="prayedButton"
-      style="width:100%" onclick="finishFocus()" disabled>
-      ✓ I've Prayed
-    </button>
-
-    <p class="focus-note">
-      Tapping this button records your prayer confirmation and ends your focus session.
-    </p>
-  </div>
-
-  <div class="card">
-    <h2 class="gold">Today's Focus</h2>
-    <p id="focusHistory" class="muted">No completed focus sessions yet.</p>
-  </div>
-
-  <div class="card">
-    <h2>Important Information</h2>
-    <p class="focus-note">
-      This is the first Deenly Prayer Focus prototype. It saves your selected apps and sessions, but a website cannot actually block TikTok, Instagram, or other apps on your phone. Real app restrictions will be developed using native Android and iOS features with user permission.
-    </p>
-  </div>
+<h1 class="gold">🔒 Salah Focus Mode</h1>
+<div class="focus-hero">
+<div class="focus-icon">🕌</div>
+<h2>Protect Your Prayer Time</h2>
+<p class="muted">Take a break from distractions.</p>
+<p id="focusStatus" class="gold">Focus is OFF</p>
+<p id="focusPrayerName">No active prayer session</p>
+</div>
+<div class="card">
+<h2 class="gold">Choose Apps To Avoid</h2>
+<p class="muted">Choose apps you want to avoid during prayer.</p>
+<div id="focusAppList"></div>
+<button class="gold-btn" style="width:100%" onclick="saveFocusApps()">Save Selected Apps</button>
+<p id="appSaveStatus" class="status"></p>
+<p class="focus-note">This PWA cannot directly block other installed apps. Native Android/iOS permissions are needed for real app blocking.</p>
+</div>
+<div class="card">
+<h2 class="gold">Automatic Prayer Focus</h2>
+<label class="app-option"><span>🕌</span><span>Automatically start at prayer times</span><input type="checkbox" id="autoFocus" onchange="saveAutoFocus()"></label>
+<label class="app-option"><span>⏱️</span><span>Focus duration</span></label>
+<select id="autoDuration" onchange="saveAutoFocus()">
+<option value="15">15 minutes</option>
+<option value="20" selected>20 minutes</option>
+<option value="30">30 minutes</option>
+<option value="45">45 minutes</option>
+<option value="60">60 minutes</option>
+</select>
+<p class="focus-note">Automatic activation works while Deenly is open and has loaded today's prayer times. Browser background limits apply.</p>
+</div>
+<div class="card">
+<h2 class="gold">Manual Focus Session</h2>
+<select id="focusPrayer"><option>Fajr</option><option>Dhuhr</option><option>Asr</option><option>Maghrib</option><option>Isha</option></select>
+<select id="focusDuration">
+<option value="15">15 minutes</option><option value="20" selected>20 minutes</option>
+<option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option>
+</select>
+<button class="gold-btn" style="width:100%" onclick="startFocus()">Start Prayer Focus</button>
+</div>
+<div class="card">
+<h2 class="gold">Your Focus Session</h2>
+<div class="big" id="focusTimer">--:--</div>
+<p id="focusMessage" class="muted" style="text-align:center">Your focus session has not started.</p>
+<button id="prayedButton" class="gold-btn" style="width:100%" onclick="finishFocus()" disabled>✓ I've Prayed</button>
+<button id="showFocusButton" style="width:100%;margin-top:8px" onclick="showFocusOverlay()" disabled>Show Focus Screen</button>
+</div>
+<div class="card"><h2 class="gold">Focus History</h2><div id="focusHistory" class="muted">No completed sessions yet.</div></div>
 </section>
 
+<!-- QIBLA -->
 <section id="qibla" class="page">
-  <h1 class="gold">🧭 Qibla Direction</h1>
-  <div class="card">
-    <h2>Find the Qibla</h2>
-    <p>Qibla compass feature is coming soon.</p>
-    <p class="arabic" style="text-align:center">الْكَعْبَة</p>
-    <p class="muted">
-      A working compass needs your device location and orientation sensors.
-    </p>
-  </div>
+<h1 class="gold">🧭 Qibla Compass</h1>
+<div class="card" style="text-align:center">
+<h2>Find the direction of Makkah</h2>
+<div class="compass"><span class="compass-north">N</span><div class="compass-needle" id="compassNeedle">➤</div></div>
+<div class="stat" id="qiblaBearing">--°</div>
+<p id="qiblaStatus" class="muted">Location is needed to calculate Qibla.</p>
+<button class="gold-btn" style="width:100%" onclick="startQibla()">Find Qibla Direction</button>
+<p class="focus-note">Hold your phone flat and away from magnetic objects. Compass accuracy depends on your device sensors.</p>
+</div>
 </section>
 
+<!-- TASBEEH -->
 <section id="tasbeeh" class="page">
-  <h1 class="gold">📿 Digital Tasbeeh</h1>
-  <div class="card">
-    <p class="arabic" style="text-align:center">سُبْحَانَ اللَّهِ</p>
-    <div class="big" id="count">0</div>
-    <button class="counter" onclick="addCount()">TAP</button>
-    <button style="width:100%" onclick="resetCount()">Reset Counter</button>
-  </div>
+<h1 class="gold">📿 Unlimited Digital Tasbeeh</h1>
+<div class="card">
+<h2 class="gold">Choose Dhikr</h2>
+<select id="dhikrSelect" onchange="changeDhikr()">
+<option value="سُبْحَانَ اللَّهِ|SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option>
+<option value="الْحَمْدُ لِلَّهِ|Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+<option value="اللَّهُ أَكْبَرُ|AllahuAkbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+<option value="أَسْتَغْفِرُ اللَّهَ|Astaghfirullah">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah</option>
+<option value="لَا إِلَٰهَ إِلَّا اللَّهُ|La ilaha illallah">لَا إِلَٰهَ إِلَّا اللَّهُ — La ilaha illallah</option>
+<option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ|Salawat">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ — Salawat</option>
+</select>
+<input id="customDhikr" placeholder="Or enter your own Dhikr">
+<button style="width:100%" onclick="useCustomDhikr()">Use Custom Dhikr</button>
+<p id="currentDhikr" class="arabic" style="text-align:center">سُبْحَانَ اللَّهِ</p>
+<div class="big" id="count">0</div>
+<button class="counter" onclick="addCount()">TAP</button>
+<p class="muted" style="text-align:center">No maximum count. Keep remembering Allah.</p>
+<div class="row">
+<button onclick="undoCount()">↶ Undo</button>
+<button onclick="resetCount()">Reset Current Count</button>
+</div>
+</div>
+<div class="card">
+<h2 class="gold">Daily Goal (Optional)</h2>
+<input id="tasbeehGoal" type="number" min="1" placeholder="Enter any goal">
+<button style="width:100%" onclick="saveTasbeehGoal()">Save Goal</button>
+<p id="tasbeehProgress" class="status" style="text-align:center"></p>
+</div>
+<div class="card">
+<h2 class="gold">Tasbeeh History</h2>
+<div id="tasbeehHistory"></div>
+</div>
 </section>
 
+<!-- DUAS -->
 <section id="duas" class="page">
-  <h1 class="gold">🤲 Daily Duas</h1>
-  <div class="card">
-    <p class="arabic">رَبِّ زِدْنِي عِلْمًا</p>
-    <p>My Lord, increase me in knowledge. (20:114)</p>
-  </div>
-  <div class="card">
-    <p class="arabic">
-      رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً
-    </p>
-    <p>Our Lord, give us good in this world and the Hereafter. (2:201)</p>
-  </div>
-  <div class="card">
-    <p class="arabic">رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا</p>
-    <p>Our Lord, forgive us our sins. (3:147)</p>
-  </div>
+<h1 class="gold">🤲 Daily Duas</h1>
+<div class="card"><h2 class="gold">For Knowledge</h2><p class="arabic">رَبِّ زِدْنِي عِلْمًا</p><p>My Lord, increase me in knowledge. (Quran 20:114)</p></div>
+<div class="card"><h2 class="gold">For Good in Both Worlds</h2><p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p>Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire. (Quran 2:201)</p></div>
+<div class="card"><h2 class="gold">For Forgiveness</h2><p class="arabic">رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا</p><p>Our Lord, forgive us our sins. (Quran 3:147)</p></div>
+<div class="card"><h2 class="gold">For Parents</h2><p class="arabic">رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p><p>My Lord, have mercy upon them as they brought me up when I was small. (Quran 17:24)</p></div>
+<div class="card"><h2 class="gold">For Ease</h2><p class="arabic">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي</p><p>My Lord, expand my chest and make my task easy for me. (Quran 20:25–26)</p></div>
+<div class="card"><h2 class="gold">For Guidance</h2><p class="arabic">اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ</p><p>Guide us to the straight path. (Quran 1:6)</p></div>
 </section>
 
+<!-- HADITH -->
 <section id="hadith" class="page">
-  <h1 class="gold">📚 Hadith</h1>
-  <div class="card">
-    <h2>Knowledge</h2>
-    <p>Seeking beneficial knowledge is an important part of a Muslim's life.</p>
-    <p class="muted">A verified Hadith collection will be added in a future update.</p>
-  </div>
+<h1 class="gold">📚 Hadith Library</h1>
+<p class="muted">Search and explore Hadith translations and explanations.</p>
+<div class="card">
+<label>Hadith language</label>
+<select id="hadithLanguage" onchange="loadHadithCategories()">
+<option value="en">English</option><option value="ar">العربية</option>
+<option value="ps">پښتو</option><option value="fa">فارسی</option>
+<option value="ur">اردو</option><option value="tr">Türkçe</option>
+</select>
+<input id="hadithSearch" placeholder="Search at least 3 characters..." onkeydown="if(event.key==='Enter')searchHadith()">
+<button class="gold-btn" style="width:100%" onclick="searchHadith()">🔍 Search Hadith</button>
+<p id="hadithStatus" class="status">Loading Hadith categories...</p>
+</div>
+<div class="card">
+<h2 class="gold">Browse Categories</h2>
+<select id="hadithCategory" onchange="loadHadithCategory()"><option value="">Choose a category</option></select>
+<button style="width:100%" onclick="loadMoreHadith()">Load More Hadith</button>
+<p id="hadithPageStatus" class="muted"></p>
+</div>
+<div class="card">
+<h2 class="gold">Hadith Results</h2>
+<div id="hadithResults"></div>
+</div>
+<div class="card">
+<p class="focus-note">Content and translations are provided by HadeethEnc.com. Please check the displayed grade and references. Translation availability varies by language.</p>
+<a href="https://hadeethenc.com" target="_blank" rel="noopener" style="color:var(--gold)">Visit HadeethEnc source ↗</a>
+</div>
 </section>
 
+<!-- CALENDAR -->
 <section id="calendar" class="page">
-  <h1 class="gold">🌙 Deenly Calendar</h1>
-  <p class="muted">Three calendars. One beautiful journey.</p>
-
-  <div class="card">
-    <h2>🌍 Gregorian Calendar</h2>
-    <h2 id="gregorianDate" class="gold"></h2>
-    <p class="muted">International calendar</p>
-  </div>
-
-  <div class="card">
-    <h2>🕌 Islamic Hijri Calendar</h2>
-    <h2 id="hijriDate" class="gold"></h2>
-    <p class="muted">Islamic lunar calendar</p>
-  </div>
-
-  <div class="card">
-    <h2>🇦🇫 Afghan Solar Hijri Calendar</h2>
-    <h2 id="solarDate" class="gold"></h2>
-    <p class="muted">هجري شمسي — افغانستان</p>
-  </div>
-</section>
+<h1 class="gold">🌙 Deenly Calendar</h1>
+<p class="muted">Three calendars. One beautiful journey.</p>
+<div class="card"><h2>🌍 Gregorian Calendar</h2><h2 id="gregorianDate" class="gold"></h2></div>
+<div class="card"><h2>🕌 Islamic Hijri Calendar</h2><h2 id="hijriDate" class="gold"></h2><p class="muted">Hijri date may vary by local moon sighting.</p></div>
+<div class="card"><h2>🇦🇫 Afghan Solar Hijri Calendar</h2><h2 id="solarDate" class="gold"></h2><p class="muted">هجري شمسي — افغانستان</p></div>
 </section>
 
+<!-- BOOKMARKS -->
+<section id="bookmarks" class="page">
+<h1 class="gold">🔖 Quran Bookmarks</h1>
+<div class="card"><p class="muted">Your saved Quran verses.</p><div id="bookmarkList">No bookmarks saved yet.</div></div>
+<div class="card"><h2 class="gold">Reading Progress</h2><p id="readingProgress" class="muted">You haven't saved reading progress yet.</p><button onclick="continueReading()">Continue Reading</button></div>
+</section>
+
+<!-- PROFILE -->
 <section id="profile" class="page">
-  <h1 class="gold">👤 About Deenly</h1>
-  <div class="card">
-    <h2>Deenly Islamic Companion</h2>
-    <p>English • Pashto • Arabic</p>
-    <p>Emerald Green & Gold Edition</p>
-  </div>
-  <div class="card">
-    <h2>Created by</h2>
-    <h2 class="gold">BILAL x Ameen</h2>
-    <p>Kandahar Afghanistan 🇦🇫</p>
-  </div>
+<h1 class="gold">👤 About Deenly</h1>
+<div class="card"><h2>Deenly Islamic Companion</h2><p>English • Pashto • Arabic</p><p>Emerald Green & Gold Edition</p><p class="muted">Your daily companion in faith.</p></div>
+<div class="card"><h2>Created by</h2><h2 class="gold">BILAL x Ameen</h2><p>Kandahar Afghanistan 🇦🇫</p></div>
+<div class="card"><h2 class="gold">Your Deenly Data</h2><p class="muted">Your prayer records, bookmarks and Tasbeeh count are stored on this device.</p><button onclick="exportData()">Export My Data</button></div>
 </section>
 
 <footer>DEENLY • A daily companion in faith</footer>
 </main>
 
 <nav>
-  <button class="active" onclick="go('home',this)">🏠 Home</button>
-  <button onclick="go('quran',this)">📖 Quran</button>
-  <button onclick="go('prayer',this)">🕌 Prayer</button>
-  <button onclick="go('tasbeeh',this)">📿 Tasbeeh</button>
-  <button onclick="go('profile',this)">👤 Profile</button>
+<button class="active" onclick="go('home',this)">🏠 Home</button>
+<button onclick="go('quran',this)">📖 Quran</button>
+<button onclick="go('prayer',this)">🕌 Prayer</button>
+<button onclick="go('tasbeeh',this)">📿 Tasbeeh</button>
+<button onclick="go('profile',this)">👤 Profile</button>
 </nav>
 
 <script>
 "use strict";
 
-// NAVIGATION
-function go(id, btn) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  const page = document.getElementById(id);
-  if (!page) return;
-
-  page.classList.add("active");
-
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.remove("active");
-  });
-
-  if (btn) btn.classList.add("active");
-
-  window.scrollTo(0, 0);
-
-  if (id === "quran" && !surahsLoaded) startQuran();
+/* STORAGE */
+function readStore(key,fallback){
+try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}
+}
+function writeStore(key,value){
+try{localStorage.setItem(key,JSON.stringify(value))}catch(e){console.warn("Storage unavailable",e)}
 }
 
-// DATE
-function updateDate() {
-  const now = new Date();
-  const dateText = now.toLocaleDateString("en", {
-    weekday:"long",
-    year:"numeric",
-    month:"long",
-    day:"numeric"
-  });
+/* SPLASH */
+window.addEventListener("load",()=>{
+setTimeout(()=>document.getElementById("splash").classList.add("hide"),2200);
+});
 
-  document.getElementById("date").textContent = dateText;
-  document.getElementById("gregorianDate").textContent = dateText;
-}
-updateDate();
-
-// PRAYER TRACKER
-const prayers = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
-
-let prayerState = JSON.parse(
-  localStorage.getItem("deenlyPrayers") || "{}"
-);
-
-function renderPrayers() {
-  const list = document.getElementById("prayerList");
-  list.innerHTML = "";
-
-  prayers.forEach(name => {
-    const label = document.createElement("label");
-    label.style.display = "block";
-    label.style.padding = "12px 0";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.style.width = "auto";
-    checkbox.checked = !!prayerState[name];
-
-    checkbox.addEventListener("change", () => {
-      prayerState[name] = checkbox.checked;
-      localStorage.setItem("deenlyPrayers", JSON.stringify(prayerState));
-      renderPrayers();
-    });
-
-    label.append(checkbox, document.createTextNode("  " + name));
-    list.appendChild(label);
-  });
-
-  const total = prayers.filter(name => prayerState[name]).length;
-  document.getElementById("prayerProgress").textContent = total + " / 5";
-  document.getElementById("homePrayer").textContent = total + " / 5";
+/* NAVIGATION */
+function go(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+const page=document.getElementById(id);if(!page)return;
+page.classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+if(id==="quran"&&!surahsLoaded)startQuran();
+if(id==="bookmarks")renderBookmarks();
+if(id==="hadith"&&!hadithCategoriesLoaded)loadHadithCategories();
 }
 
-function resetPrayers() {
-  prayerState = {};
-  localStorage.setItem("deenlyPrayers", "{}");
-  renderPrayers();
+/* DATES */
+function updateDates(){
+const now=new Date();
+const greg=now.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+document.getElementById("date").textContent=greg;
+document.getElementById("gregorianDate").textContent=greg;
+try{document.getElementById("hijriDate").textContent=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now)}catch(e){document.getElementById("hijriDate").textContent="Not supported"}
+try{document.getElementById("solarDate").textContent=new Intl.DateTimeFormat("fa-AF-u-ca-persian",{day:"numeric",month:"long",year:"numeric"}).format(now)}catch(e){document.getElementById("solarDate").textContent="Not supported"}
+}
+updateDates();
+
+/* PRAYER TRACKER */
+const prayers=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+let prayerState=readStore("deenlyPrayers",{});
+let todayKey=new Date().toDateString();
+if(readStore("deenlyPrayerDate","")!==todayKey){
+prayerState={};writeStore("deenlyPrayers",prayerState);writeStore("deenlyPrayerDate",todayKey);
+}
+function renderPrayers(){
+const list=document.getElementById("prayerList");list.innerHTML="";
+prayers.forEach(name=>{
+const row=document.createElement("label");row.className="prayer-row";
+const check=document.createElement("input");check.type="checkbox";check.checked=!!prayerState[name];
+check.addEventListener("change",()=>{prayerState[name]=check.checked;writeStore("deenlyPrayers",prayerState);renderPrayers()});
+const text=document.createElement("span");text.textContent=name;row.append(check,text);list.append(row);
+});
+const total=prayers.filter(p=>prayerState[p]).length;
+document.getElementById("prayerProgress").textContent=total+" / 5";
+document.getElementById("homePrayer").textContent=total+" / 5";
+}
+function resetPrayers(){
+if(!confirm("Reset today's prayer tracker?"))return;
+prayerState={};writeStore("deenlyPrayers",prayerState);renderPrayers();
 }
 renderPrayers();
 
-// TASBEEH
-let count = Number(localStorage.getItem("deenlyCount") || 0);
+/* UNLIMITED TASBEEH */
+let tasbeehData=readStore("deenlyTasbeeh",{});
+let currentDhikr=localStorage.getItem("deenlyCurrentDhikr")||"SubhanAllah";
+let count=Number(tasbeehData[currentDhikr]?.count||0);
+let tasbeehGoal=Number(localStorage.getItem("deenlyGoal")||33);
+let tasbeehHistory=readStore("deenlyTasbeehHistory",[]);
+document.getElementById("tasbeehGoal").value=tasbeehGoal;
+function getDhikrLabel(){
+const select=document.getElementById("dhikrSelect");
+const custom=document.getElementById("customDhikr").value.trim();
+if(custom)return custom;
+return select.value.split("|")[1];
+}
+function setDhikrDisplay(){
+const custom=document.getElementById("customDhikr").value.trim();
+if(custom)document.getElementById("currentDhikr").textContent=custom;
+else document.getElementById("currentDhikr").textContent=document.getElementById("dhikrSelect").value.split("|")[0];
+}
+function saveTasbeehData(){
+tasbeehData[currentDhikr]={count:count,updatedAt:new Date().toISOString()};
+writeStore("deenlyTasbeeh",tasbeehData);
+localStorage.setItem("deenlyCurrentDhikr",currentDhikr);
+}
+function updateCount(){
+document.getElementById("count").textContent=count.toLocaleString();
+document.getElementById("homeTasbeeh").textContent=count.toLocaleString();
+document.getElementById("tasbeehProgress").textContent=count>=tasbeehGoal?"Goal completed! Alhamdulillah.":count+" / "+tasbeehGoal+" completed";
+saveTasbeehData();
+}
+function addCount(){count++;updateCount()}
+function undoCount(){if(count>0){count--;updateCount()}}
+function resetCount(){
+if(!confirm("Reset this Dhikr count?"))return;
+count=0;updateCount();
+}
+function changeDhikr(){
+const old=currentDhikr;saveTasbeehData();
+currentDhikr=document.getElementById("dhikrSelect").value.split("|")[1];
+count=Number(tasbeehData[currentDhikr]?.count||0);
+document.getElementById("customDhikr").value="";
+setDhikrDisplay();updateCount();
+}
+function useCustomDhikr(){
+const value=document.getElementById("customDhikr").value.trim();
+if(!value){alert("Enter your Dhikr first.");return}
+saveTasbeehData();currentDhikr=value;count=Number(tasbeehData[currentDhikr]?.count||0);
+document.getElementById("currentDhikr").textContent=value;updateCount();
+}
+function saveTasbeehGoal(){
+const value=Number(document.getElementById("tasbeehGoal").value);
+if(!Number.isSafeInteger(value)||value<1){alert("Enter a whole number greater than zero.");return}
+tasbeehGoal=value;localStorage.setItem("deenlyGoal",String(value));updateCount();
+}
+function renderTasbeehHistory(){
+const el=document.getElementById("tasbeehHistory");el.innerHTML="";
+const entries=Object.entries(tasbeehData);
+if(!entries.length){el.textContent="Your Dhikr history will appear here.";return}
+entries.forEach(([name,data])=>{
+const p=document.createElement("p");p.className="list-item";
+p.textContent=name+": "+Number(data.count||0).toLocaleString();el.append(p);
+});
+}
+const oldAddCount=addCount;
+addCount=function(){oldAddCount();renderTasbeehHistory()};
+document.getElementById("dhikrSelect").value="سُبْحَانَ اللَّهِ|SubhanAllah";
+setDhikrDisplay();updateCount();renderTasbeehHistory();
 
-function updateCount() {
-  document.getElementById("count").textContent = count;
-  document.getElementById("homeTasbeeh").textContent = count;
-  localStorage.setItem("deenlyCount", String(count));
+/* QURAN */
+const API="https://api.alquran.cloud/v1";
+let surahsLoaded=false,allSurahs=[],currentAudio=null,audioEdition=null;
+let bookmarks=readStore("deenlyBookmarks",[]);
+let reading=readStore("deenlyReading",null);
+async function apiGet(url){
+const response=await fetch(url);
+if(!response.ok)throw new Error("Network error: "+response.status);
+const result=await response.json();
+if(result.code!==200)throw new Error("Quran service error");
+return result.data;
+}
+async function startQuran(){
+const status=document.getElementById("quranStatus");
+const select=document.getElementById("surahSelect");
+status.textContent="Loading all 114 Surahs...";
+try{
+allSurahs=await apiGet(API+"/surah");select.innerHTML="";
+allSurahs.forEach(s=>{const option=document.createElement("option");option.value=s.number;option.textContent=s.number+". "+s.englishName+" — "+s.name;select.append(option)});
+surahsLoaded=true;
+if(reading&&reading.surah)select.value=String(reading.surah);
+status.textContent="114 Surahs loaded successfully!";await loadSurah();
+}catch(error){console.error(error);status.textContent="Could not connect to Quran library. Check internet and retry."}
+}
+async function getAudioEdition(){
+if(audioEdition)return audioEdition;
+const editions=await apiGet(API+"/edition?format=audio");
+const match=editions.find(e=>/sudais/i.test((e.englishName||"")+" "+(e.identifier||"")));
+if(!match)throw new Error("Reciter audio not found");
+audioEdition=match.identifier;return audioEdition;
+}
+async function loadSurah(){
+const number=document.getElementById("surahSelect").value;if(!number)return;
+const status=document.getElementById("quranStatus"),info=document.getElementById("surahInfo"),container=document.getElementById("ayahContainer");
+if(currentAudio){currentAudio.pause();currentAudio=null}
+status.textContent="Loading Arabic and translations...";info.innerHTML="";container.innerHTML="";
+try{
+const editions=await apiGet(API+"/surah/"+number+"/editions/quran-uthmani,en.sahih,ps.abdulwali");
+const arabic=editions[0],english=editions[1],pashto=editions[2];
+let audioAyahs=[];
+try{const edition=await getAudioEdition();const audioData=await apiGet(API+"/surah/"+number+"/"+encodeURIComponent(edition));audioAyahs=audioData.ayahs||[]}catch(e){console.warn("Audio not available",e)}
+const title=document.createElement("h2");title.className="gold";title.textContent=arabic.englishName;
+const arabicName=document.createElement("p");arabicName.className="arabic";arabicName.textContent=arabic.name;
+const details=document.createElement("p");details.className="muted";details.textContent=arabic.englishNameTranslation+" • "+arabic.numberOfAyahs+" Ayahs • "+arabic.revelationType;
+info.append(title,arabicName,details);
+arabic.ayahs.forEach((ayah,index)=>{
+const verse=document.createElement("div");verse.className="ayah";
+const num=document.createElement("p");num.className="ayah-number";num.textContent="Ayah "+ayah.numberInSurah;
+const ar=document.createElement("p");ar.className="arabic";ar.textContent=ayah.text;
+const en=document.createElement("p");en.className="translation";en.textContent=english.ayahs[index]?.text||"English translation unavailable.";
+const ps=document.createElement("p");ps.className="translation";ps.style.direction="rtl";ps.style.textAlign="right";ps.textContent=pashto.ayahs[index]?.text||"پښتو ژباړه شتون نه لري.";
+const actions=document.createElement("div");actions.className="ayah-actions";
+const bookmarkButton=document.createElement("button");
+bookmarkButton.textContent=bookmarks.some(b=>b.surah===Number(number)&&b.ayah===ayah.numberInSurah)?"★ Saved":"☆ Bookmark";
+bookmarkButton.onclick=()=>toggleBookmark({surah:Number(number),ayah:ayah.numberInSurah,surahName:arabic.englishName,arabic:ayah.text,english:english.ayahs[index]?.text||""});
+actions.append(bookmarkButton);verse.append(num,ar,en,ps,actions);
+const audioAyah=audioAyahs[index];
+if(audioAyah?.audio){
+const audioLabel=document.createElement("p");audioLabel.className="status";audioLabel.textContent="🎧 Audio recitation";
+const audio=document.createElement("audio");audio.className="audio-player";audio.controls=true;audio.preload="none";audio.src=audioAyah.audio;
+audio.addEventListener("play",()=>{if(currentAudio&&currentAudio!==audio)currentAudio.pause();currentAudio=audio});
+verse.append(audioLabel,audio);
+}
+container.append(verse);
+});
+reading={surah:Number(number),surahName:arabic.englishName};writeStore("deenlyReading",reading);
+status.textContent="Surah loaded • Arabic • English • Pashto • Audio when available.";updateReadingProgress();
+}catch(error){console.error(error);status.textContent="Could not load this Surah. Check internet and try again."}
+}
+function filterSurahs(){
+const search=document.getElementById("quranSearch").value.toLowerCase();
+Array.from(document.getElementById("surahSelect").options).forEach(option=>option.hidden=!option.textContent.toLowerCase().includes(search));
+}
+function toggleBookmark(item){
+const index=bookmarks.findIndex(b=>b.surah===item.surah&&b.ayah===item.ayah);
+if(index>=0)bookmarks.splice(index,1);else bookmarks.push(item);
+writeStore("deenlyBookmarks",bookmarks);renderBookmarks();
+if(document.getElementById("quran").classList.contains("active"))loadSurah();
+}
+function renderBookmarks(){
+const list=document.getElementById("bookmarkList");list.innerHTML="";
+if(!bookmarks.length){list.textContent="No bookmarks saved yet.";return}
+bookmarks.forEach(item=>{
+const div=document.createElement("div");div.className="list-item";
+const heading=document.createElement("h3");heading.className="gold";heading.textContent=item.surahName+" — Ayah "+item.ayah;
+const arabic=document.createElement("p");arabic.className="arabic";arabic.textContent=item.arabic;
+const translation=document.createElement("p");translation.className="translation";translation.textContent=item.english;
+const actions=document.createElement("div");actions.className="row";
+const open=document.createElement("button");open.textContent="Open Surah";
+open.onclick=()=>{go("quran");const openIt=()=>{document.getElementById("surahSelect").value=item.surah;loadSurah()};if(!surahsLoaded)startQuran().then(openIt);else openIt()};
+const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>toggleBookmark(item);
+actions.append(open,remove);div.append(heading,arabic,translation,actions);list.append(div);
+});
+}
+function updateReadingProgress(){document.getElementById("readingProgress").textContent=reading?"Last opened: "+reading.surahName+" (Surah "+reading.surah+")":"You haven't saved reading progress yet."}
+function continueReading(){
+if(!reading){alert("Open a Surah first to save your reading progress.");return}
+go("quran");const openIt=()=>{document.getElementById("surahSelect").value=reading.surah;loadSurah()};
+if(!surahsLoaded)startQuran().then(openIt);else openIt();
+}
+renderBookmarks();updateReadingProgress();startQuran();
+
+/* PRAYER TIMES + AUTOMATIC FOCUS */
+let prayerTimesData=null;
+let lastAutoPrayerKey=localStorage.getItem("deenlyLastAutoPrayer")||"";
+let prayerCheckInterval=null;
+async function getPrayerTimes(){
+const status=document.getElementById("prayerTimeStatus"),container=document.getElementById("prayerTimes");
+if(!navigator.geolocation){status.textContent="Geolocation is not supported.";return}
+status.textContent="Requesting your location...";
+navigator.geolocation.getCurrentPosition(async position=>{
+try{
+const lat=position.coords.latitude,lon=position.coords.longitude;
+localStorage.setItem("deenlyLatitude",String(lat));localStorage.setItem("deenlyLongitude",String(lon));
+await fetchPrayerTimes(lat,lon);
+}catch(error){console.error(error);status.textContent="Could not load prayer times. Try again."}
+},()=>{status.textContent="Location permission denied. Allow location and try again."},{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+}
+async function fetchPrayerTimes(lat,lon){
+const status=document.getElementById("prayerTimeStatus"),container=document.getElementById("prayerTimes");
+status.textContent="Calculating prayer times...";
+const date=new Date();
+const dateString=[String(date.getDate()).padStart(2,"0"),String(date.getMonth()+1).padStart(2,"0"),date.getFullYear()].join("-");
+const url="https://api.aladhan.com/v1/timings/"+dateString+"?latitude="+lat+"&longitude="+lon+"&method=3";
+const response=await fetch(url);if(!response.ok)throw new Error("Prayer time service unavailable");
+const result=await response.json();prayerTimesData=result.data.timings;
+container.innerHTML="";
+prayers.forEach(name=>{
+const row=document.createElement("div");row.className="prayer-row";
+const label=document.createElement("span");label.textContent=name;
+const time=document.createElement("strong");time.className="gold";time.textContent=prayerTimesData[name]||"--:--";
+row.append(label,time);container.append(row);
+});
+status.textContent="Prayer times loaded. Confirm local mosque timings and calculation method.";
+checkAutomaticPrayer();
+}
+function saveAutoFocus(){
+localStorage.setItem("deenlyAutoFocus",document.getElementById("autoFocus").checked?"true":"false");
+localStorage.setItem("deenlyAutoDuration",document.getElementById("autoDuration").value);
+}
+document.getElementById("autoFocus").checked=localStorage.getItem("deenlyAutoFocus")==="true";
+document.getElementById("autoDuration").value=localStorage.getItem("deenlyAutoDuration")||"20";
+
+function checkAutomaticPrayer(){
+if(!prayerTimesData||!document.getElementById("autoFocus").checked||focusSession)return;
+const now=new Date();
+const current=now.getHours()*60+now.getMinutes();
+for(const prayer of prayers){
+const value=prayerTimesData[prayer];
+if(!value)continue;
+const parts=value.split(":");
+const prayerMinute=Number(parts[0])*60+Number(parts[1]);
+const key=now.toDateString()+"-"+prayer;
+if(current>=prayerMinute&&current<prayerMinute+2&&lastAutoPrayerKey!==key){
+lastAutoPrayerKey=key;localStorage.setItem("deenlyLastAutoPrayer",key);
+startAutomaticFocus(prayer);break;
+}
+}
+}
+function startAutomaticFocus(prayer){
+const minutes=Number(document.getElementById("autoDuration").value||20);
+const now=Date.now();
+focusSession={prayer,startedAt:now,endsAt:now+minutes*60000,minutes,automatic:true};
+writeStore("deenlyFocusSession",focusSession);
+renderFocus();startFocusClock();showFocusOverlay();
+}
+function startPrayerWatcher(){
+clearInterval(prayerCheckInterval);
+prayerCheckInterval=setInterval(checkAutomaticPrayer,15000);
+}
+startPrayerWatcher();
+const savedLat=localStorage.getItem("deenlyLatitude"),savedLon=localStorage.getItem("deenlyLongitude");
+if(savedLat&&savedLon)fetchPrayerTimes(Number(savedLat),Number(savedLon)).catch(console.warn);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAutomaticPrayer()});
+
+/* QIBLA */
+let qiblaBearingValue=null,deviceHeading=null;
+function calculateQibla(lat,lon){
+const kaabaLat=21.4225*Math.PI/180,kaabaLon=39.8262*Math.PI/180;
+const userLat=lat*Math.PI/180,userLon=lon*Math.PI/180,deltaLon=kaabaLon-userLon;
+const y=Math.sin(deltaLon),x=Math.cos(userLat)*Math.tan(kaabaLat)-Math.sin(userLat)*Math.cos(deltaLon);
+return(Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function updateCompass(){
+if(qiblaBearingValue===null||deviceHeading===null)return;
+document.getElementById("compassNeedle").style.transform="rotate("+(qiblaBearingValue-deviceHeading)+"deg)";
+}
+async function startQibla(){
+const status=document.getElementById("qiblaStatus");status.textContent="Requesting location...";
+if(!navigator.geolocation){status.textContent="Location not supported.";return}
+navigator.geolocation.getCurrentPosition(async position=>{
+qiblaBearingValue=calculateQibla(position.coords.latitude,position.coords.longitude);
+document.getElementById("qiblaBearing").textContent=qiblaBearingValue.toFixed(1)+"°";
+status.textContent="Qibla bearing calculated. Allow compass access if supported.";
+try{
+if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+const permission=await DeviceOrientationEvent.requestPermission();
+if(permission!=="granted"){status.textContent="Compass permission not granted.";return}
+}
+window.addEventListener("deviceorientationabsolute",handleOrientation,true);
+window.addEventListener("deviceorientation",handleOrientation,true);
+}catch(error){status.textContent="Bearing calculated. Compass sensor unavailable."}
+},()=>{status.textContent="Location permission denied."},{enableHighAccuracy:true,timeout:15000});
+}
+function handleOrientation(event){
+if(typeof event.webkitCompassHeading==="number")deviceHeading=event.webkitCompassHeading;
+else if(typeof event.alpha==="number")deviceHeading=360-event.alpha;
+updateCompass();
 }
 
-function addCount() {
-  count++;
-  updateCount();
+/* FOCUS SESSION */
+const focusApps=["TikTok","Instagram","YouTube","Facebook","Games","Other apps"];
+let selectedFocusApps=readStore("deenlyFocusApps",[]);
+let focusSession=readStore("deenlyFocusSession",null);
+let focusHistory=readStore("deenlyFocusHistory",[]);
+let focusInterval=null;
+function renderFocusApps(){
+const list=document.getElementById("focusAppList");list.innerHTML="";
+const emojis=["🎵","📸","▶️","👥","🎮","💬"];
+focusApps.forEach((app,index)=>{
+const label=document.createElement("label");label.className="app-option";
+const emoji=document.createElement("span");emoji.textContent=emojis[index];
+const name=document.createElement("span");name.textContent=app;
+const check=document.createElement("input");check.type="checkbox";check.value=app;check.checked=selectedFocusApps.includes(app);
+label.append(emoji,name,check);list.append(label);
+});
+}
+function saveFocusApps(){
+selectedFocusApps=Array.from(document.querySelectorAll("#focusAppList input:checked")).map(x=>x.value);
+writeStore("deenlyFocusApps",selectedFocusApps);
+document.getElementById("appSaveStatus").textContent=selectedFocusApps.length+" app choices saved.";
+}
+function renderFocus(){
+const status=document.getElementById("focusStatus"),name=document.getElementById("focusPrayerName");
+const message=document.getElementById("focusMessage"),button=document.getElementById("prayedButton");
+const showButton=document.getElementById("showFocusButton");
+if(!focusSession){
+status.textContent="Focus is OFF";name.textContent="No active prayer session";
+message.textContent="Your focus session has not started.";
+document.getElementById("focusTimer").textContent="--:--";
+button.disabled=true;showButton.disabled=true;
+return;
+}
+status.textContent="FOCUS SESSION ACTIVE";name.textContent=focusSession.prayer+" Prayer";
+message.textContent="Your focus session is running. Take time away from distractions.";
+button.disabled=false;showButton.disabled=false;updateFocusTimer();
+}
+function startFocus(){
+const prayer=document.getElementById("focusPrayer").value;
+const minutes=Number(document.getElementById("focusDuration").value);
+const now=Date.now();
+focusSession={prayer,startedAt:now,endsAt:now+minutes*60000,minutes,automatic:false};
+writeStore("deenlyFocusSession",focusSession);renderFocus();startFocusClock();showFocusOverlay();
+}
+function updateFocusTimer(){
+if(!focusSession)return;
+const remaining=Math.max(0,focusSession.endsAt-Date.now());
+const minutes=Math.floor(remaining/60000),seconds=Math.floor((remaining%60000)/1000);
+const display=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+document.getElementById("focusTimer").textContent=display;
+document.getElementById("overlayTimer").textContent=display;
+if(remaining<=0){
+document.getElementById("focusMessage").textContent="Your planned focus time has ended. Confirm when you have prayed.";
+clearInterval(focusInterval);
+}
+}
+function startFocusClock(){clearInterval(focusInterval);updateFocusTimer();focusInterval=setInterval(updateFocusTimer,1000)}
+function finishFocus(){
+if(!focusSession)return;
+const completedPrayer=focusSession.prayer;
+prayerState[completedPrayer]=true;writeStore("deenlyPrayers",prayerState);
+focusHistory.unshift({prayer:completedPrayer,date:new Date().toLocaleDateString(),time:new Date().toLocaleTimeString()});
+focusHistory=focusHistory.slice(0,100);writeStore("deenlyFocusHistory",focusHistory);
+focusSession=null;localStorage.removeItem("deenlyFocusSession");
+clearInterval(focusInterval);hideFocusOverlay();
+renderPrayers();renderFocus();renderFocusHistory();
+alert("Alhamdulillah! Your prayer confirmation has been saved.");
+}
+function showFocusOverlay(){
+if(!focusSession)return;
+document.getElementById("overlayPrayer").textContent=focusSession.prayer+" Prayer";
+document.getElementById("focusOverlay").classList.add("show");
+updateFocusTimer();
+}
+function hideFocusOverlay(){document.getElementById("focusOverlay").classList.remove("show")}
+function renderFocusHistory(){
+const el=document.getElementById("focusHistory");el.innerHTML="";
+if(!focusHistory.length){el.textContent="No completed sessions yet.";return}
+focusHistory.forEach(item=>{const row=document.createElement("p");row.textContent="✓ "+item.prayer+" — "+item.date+" at "+item.time;el.append(row)});
+}
+renderFocusApps();renderFocus();renderFocusHistory();
+if(focusSession){startFocusClock();}
+
+/* HADITH LIBRARY */
+const HADITH_API="https://hadeethenc.com/api/v1";
+let hadithCategoriesLoaded=false,hadithPage=1,hadithCategoryId="",hadithLastPage=1;
+async function hadithFetch(url){
+const response=await fetch(url);
+if(!response.ok)throw new Error(response.status===404?"No Hadith found.":"Hadith service unavailable.");
+if(response.status===204)return [];
+return response.json();
+}
+async function loadHadithCategories(){
+const language=document.getElementById("hadithLanguage").value;
+const status=document.getElementById("hadithStatus"),select=document.getElementById("hadithCategory");
+status.textContent="Loading categories...";
+select.innerHTML='<option value="">Choose a category</option>';
+hadithCategoriesLoaded=false;
+try{
+const categories=await hadithFetch(HADITH_API+"/categories/roots/?language="+encodeURIComponent(language));
+categories.forEach(category=>{
+const option=document.createElement("option");
+option.value=category.id;option.textContent=category.title+" ("+category.hadeeths_count+")";
+select.append(option);
+});
+hadithCategoriesLoaded=true;status.textContent=categories.length+" categories loaded.";
+}catch(error){status.textContent=error.message+" Try another language or reload."}
+}
+async function searchHadith(){
+const phrase=document.getElementById("hadithSearch").value.trim();
+const language=document.getElementById("hadithLanguage").value;
+const status=document.getElementById("hadithStatus");
+if(phrase.length<3){status.textContent="Please enter at least 3 characters.";return}
+status.textContent="Searching Hadith...";
+document.getElementById("hadithResults").innerHTML="";
+try{
+const results=await hadithFetch(HADITH_API+"/hadeeths/search/?phrase="+encodeURIComponent(phrase)+"&language="+encodeURIComponent(language));
+renderHadithResults(results);
+status.textContent=results.length+" results found.";
+}catch(error){status.textContent=error.message}
+}
+async function loadHadithCategory(){
+hadithCategoryId=document.getElementById("hadithCategory").value;
+if(!hadithCategoryId)return;
+hadithPage=1;await loadMoreHadith(true);
+}
+async function loadMoreHadith(reset=false){
+if(!hadithCategoryId){document.getElementById("hadithPageStatus").textContent="Choose a category first.";return}
+if(reset)hadithPage=1;
+if(hadithPage>hadithLastPage&&hadithPage!==1)return;
+const language=document.getElementById("hadithLanguage").value;
+const status=document.getElementById("hadithPageStatus");
+status.textContent="Loading Hadith...";
+try{
+const data=await hadithFetch(HADITH_API+"/hadeeths/list/?language="+encodeURIComponent(language)+"&category_id="+encodeURIComponent(hadithCategoryId)+"&page="+hadithPage+"&per_page=20");
+hadithLastPage=Number(data.meta?.last_page||1);
+renderHadithResults(data.data||[],!reset);
+status.textContent="Page "+hadithPage+" of "+hadithLastPage+" • "+(data.meta?.total_items||"")+" Hadith";
+hadithPage++;
+}catch(error){status.textContent=error.message}
+}
+function renderHadithResults(items,append=false){
+const container=document.getElementById("hadithResults");
+if(!append)container.innerHTML="";
+if(!items||!items.length){
+if(!append)container.textContent="No results found.";
+return;
+}
+items.forEach(item=>{
+const card=document.createElement("div");card.className="hadith-card";
+const title=document.createElement("h3");title.className="gold";title.textContent=item.title||"Hadith";
+const preview=document.createElement("p");preview.textContent=item.hadith_text||"";
+const button=document.createElement("button");button.textContent="Read full Hadith";
+button.onclick=()=>loadFullHadith(item.id,card);
+card.append(title,preview,button);container.append(card);
+});
+}
+async function loadFullHadith(id,card){
+const language=document.getElementById("hadithLanguage").value;
+const button=card.querySelector("button");button.disabled=true;button.textContent="Loading...";
+try{
+const item=await hadithFetch(HADITH_API+"/hadeeths/one/?id="+encodeURIComponent(id)+"&language="+encodeURIComponent(language));
+card.innerHTML="";
+const title=document.createElement("h3");title.className="gold";title.textContent=item.title||"Hadith";
+const text=document.createElement("p");text.className=language==="ar"?"arabic":"translation";text.textContent=item.hadeeth||"";
+card.append(title,text);
+if(item.grade){const grade=document.createElement("p");grade.className="status";grade.textContent="Grade: "+item.grade;card.append(grade)}
+if(item.attribution){const attribution=document.createElement("p");attribution.className="muted";attribution.textContent="Attribution: "+item.attribution;card.append(attribution)}
+if(item.explanation){const explanation=document.createElement("p");explanation.className="translation";explanation.textContent="Explanation: "+item.explanation;card.append(explanation)}
+if(item.reference){const reference=document.createElement("p");reference.className="muted";reference.style.whiteSpace="pre-line";reference.textContent="References: "+item.reference;card.append(reference)}
+const source=document.createElement("a");source.href="https://hadeethenc.com";source.target="_blank";source.rel="noopener";source.style.color="var(--gold)";source.textContent="Source: HadeethEnc.com";card.append(source);
+}catch(error){button.disabled=false;button.textContent="Try again";alert(error.message)}
 }
 
-function resetCount() {
-  count = 0;
-  updateCount();
-}
-updateCount();
-
-// PRAYER FOCUS
-const focusApps = ["TikTok","Instagram","YouTube","Facebook","Games","Other apps"];
-
-let selectedFocusApps = JSON.parse(
-  localStorage.getItem("deenlyFocusApps") || "[]"
-);
-
-let focusSession = JSON.parse(
-  localStorage.getItem("deenlyFocusSession") || "null"
-);
-
-let focusHistory = JSON.parse(
-  localStorage.getItem("deenlyFocusHistory") || "[]"
-);
-
-let focusInterval = null;
-
-function renderFocusApps() {
-  document.querySelectorAll(".focus-app").forEach(input => {
-    input.checked = selectedFocusApps.includes(input.value);
-  });
+/* DATA EXPORT */
+function exportData(){
+const data={
+prayers:prayerState,tasbeeh:tasbeehData,tasbeehHistory:tasbeehHistory,
+bookmarks:bookmarks,reading:reading,focusApps:selectedFocusApps,
+focusHistory:focusHistory
+};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");a.href=url;a.download="deenly-backup.json";a.click();
+URL.revokeObjectURL(url);
 }
 
-function saveFocusApps() {
-  selectedFocusApps = Array.from(
-    document.querySelectorAll(".focus-app:checked")
-  ).map(input => input.value);
-
-  localStorage.setItem(
-    "deenlyFocusApps",
-    JSON.stringify(selectedFocusApps)
-  );
-
-  document.getElementById("appSaveStatus").textContent =
-    selectedFocusApps.length
-      ? selectedFocusApps.length + " apps saved successfully!"
-      : "No apps selected yet.";
-}
-
-function renderFocus() {
-  const status = document.getElementById("focusStatus");
-  const prayerName = document.getElementById("focusPrayerName");
-  const message = document.getElementById("focusMessage");
-  const prayedButton = document.getElementById("prayedButton");
-
-  if (!focusSession) {
-    status.textContent = "Focus is OFF";
-    prayerName.textContent = "No active prayer session";
-    message.textContent = "Your focus session has not started.";
-    document.getElementById("focusTimer").textContent = "--:--";
-    prayedButton.disabled = true;
-    return;
-  }
-
-  status.textContent = "FOCUS SESSION ACTIVE";
-  prayerName.textContent = focusSession.prayer + " Prayer";
-  message.textContent =
-    "Your selected apps are marked for restriction in the future native version.";
-
-  prayedButton.disabled = false;
-  updateFocusTimer();
-}
-
-function startFocus() {
-  if (selectedFocusApps.length === 0) {
-    alert("Please select and save at least one app first.");
-    return;
-  }
-
-  const prayer = document.getElementById("focusPrayer").value;
-  const minutes = Number(
-    document.getElementById("focusDuration").value
-  );
-
-  focusSession = {
-    prayer: prayer,
-    startedAt: Date.now(),
-    endsAt: Date.now() + minutes * 60 * 1000,
-    minutes: minutes
-  };
-
-  localStorage.setItem(
-    "deenlyFocusSession",
-    JSON.stringify(focusSession)
-  );
-
-  renderFocus();
-  startFocusClock();
-}
-
-function updateFocusTimer() {
-  if (!focusSession) return;
-
-  const remaining = Math.max(
-    0,
-    focusSession.endsAt - Date.now()
-  );
-
-  const minutes = Math.floor(remaining / 60000);
-  const seconds = Math.floor((remaining % 60000) / 1000);
-
-  document.getElementById("focusTimer").textContent =
-    String(minutes).padStart(2,"0") + ":" +
-    String(seconds).padStart(2,"0");
-
-  if (remaining <= 0) {
-    document.getElementById("focusMessage").textContent =
-      "Your planned focus time has ended. You can still confirm your prayer.";
-    clearInterval(focusInterval);
-  }
-}
-
-function startFocusClock() {
-  clearInterval(focusInterval);
-  updateFocusTimer();
-  focusInterval = setInterval(updateFocusTimer, 1000);
-}
-
-function finishFocus() {
-  if (!focusSession) return;
-
-  const completedPrayer = focusSession.prayer;
-
-  prayerState[completedPrayer] = true;
-
-  localStorage.setItem(
-    "deenlyPrayers",
-    JSON.stringify(prayerState)
-  );
-
-  focusHistory.unshift({
-    prayer: completedPrayer,
-    date: new Date().toLocaleDateString(),
-    time: new Date().toLocaleTimeString()
-  });
-
-  focusHistory = focusHistory.slice(0, 30);
-
-  localStorage.setItem(
-    "deenlyFocusHistory",
-    JSON.stringify(focusHistory)
-  );
-
-  focusSession = null;
-
-  localStorage.removeItem("deenlyFocusSession");
-
-  clearInterval(focusInterval);
-
-  renderPrayers();
-  renderFocus();
-  renderFocusHistory();
-
-  alert("Alhamdulillah! Your prayer confirmation has been saved.");
-}
-
-function renderFocusHistory() {
-  const history = document.getElementById("focusHistory");
-
-  if (!focusHistory.length) {
-    history.textContent = "No completed focus sessions yet.";
-    return;
-  }
-
-  history.innerHTML = "";
-
-  focusHistory.forEach(item => {
-    const row = document.createElement("p");
-    row.textContent =
-      "✓ " + item.prayer + " — " + item.date + " at " + item.time;
-    history.appendChild(row);
-  });
-}
-
-renderFocusApps();
-renderFocus();
-renderFocusHistory();
-
-if (focusSession) startFocusClock();
-
-// QURAN READER
-const API = "https://api.alquran.cloud/v1";
-
-let surahsLoaded = false;
-let allSurahs = [];
-let sudaisEdition = null;
-let currentAudio = null;
-
-async function apiGet(url) {
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("Network error: " + response.status);
-  }
-
-  const result = await response.json();
-
-  if (result.code !== 200) {
-    throw new Error("Quran service error");
-  }
-
-  return result.data;
-}
-
-async function getSudaisEdition() {
-  if (sudaisEdition) return sudaisEdition;
-
-  const editions = await apiGet(API + "/edition?format=audio");
-
-  const match = editions.find(item => {
-    const name = (item.englishName || "") + " " +
-                 (item.identifier || "");
-    return /sudais/i.test(name);
-  });
-
-  if (!match) {
-    throw new Error("Sudais audio edition was not found.");
-  }
-
-  sudaisEdition = match.identifier;
-  return sudaisEdition;
-}
-
-async function startQuran() {
-  const status = document.getElementById("quranStatus");
-  const select = document.getElementById("surahSelect");
-
-  status.textContent = "Loading all Surahs...";
-
-  try {
-    allSurahs = await apiGet(API + "/surah");
-    select.innerHTML = "";
-
-    allSurahs.forEach(surah => {
-      const option = document.createElement("option");
-      option.value = surah.number;
-      option.textContent =
-        surah.number + ". " + surah.englishName +
-        " — " + surah.name;
-      select.appendChild(option);
-    });
-
-    surahsLoaded = true;
-    status.textContent = "114 Surahs loaded successfully!";
-    await loadSurah();
-
-  } catch (error) {
-    console.error(error);
-    status.textContent =
-      "Unable to connect. Check your internet and press Retry.";
-
-    const retry = document.createElement("button");
-    retry.textContent = "Retry";
-    retry.className = "gold-btn";
-    retry.onclick = startQuran;
-    status.appendChild(document.createElement("br"));
-    status.appendChild(retry);
-  }
-}
-
-async function loadSurah() {
-  const number = document.getElementById("surahSelect").value;
-  const status = document.getElementById("quranStatus");
-  const info = document.getElementById("surahInfo");
-  const container = document.getElementById("ayahContainer");
-
-  if (!number) return;
-
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio = null;
-  }
-
-  status.textContent = "Loading Surah and translations...";
-  info.textContent = "";
-  container.textContent = "";
-
-  try {
-    const editions = await apiGet(
-      API + "/surah/" + number +
-      "/editions/quran-uthmani,en.sahih,ps.abdulwali"
-    );
-
-    const arabic = editions[0];
-    const english = editions[1];
-    const pashto = editions[2];
-
-    let audioAyahs = [];
-
-    try {
-      status.textContent = "Finding Sheikh Al-Sudais recitation...";
-      const audioEdition = await getSudaisEdition();
-
-      const audioData = await apiGet(
-        API + "/surah/" + number + "/" +
-        encodeURIComponent(audioEdition)
-      );
-
-      audioAyahs = audioData.ayahs || [];
-    } catch (audioError) {
-      console.warn("Audio unavailable:", audioError);
-    }
-
-    const title = document.createElement("h2");
-    title.className = "gold";
-    title.textContent = arabic.englishName;
-
-    const arabicName = document.createElement("p");
-    arabicName.className = "arabic";
-    arabicName.textContent = arabic.name;
-
-    const details = document.createElement("p");
-    details.className = "muted";
-    details.textContent =
-      arabic.englishNameTranslation + " • " +
-      arabic.numberOfAyahs + " Ayahs • " +
-      arabic.revelationType;
-
-    info.append(title, arabicName, details);
-
-    arabic.ayahs.forEach((ayah, index) => {
-      const verse = document.createElement("div");
-      verse.className = "ayah";
-
-      const numberText = document.createElement("p");
-      numberText.className = "ayah-number";
-      numberText.textContent = "Ayah " + ayah.numberInSurah;
-
-      const arabicText = document.createElement("p");
-      arabicText.className = "arabic";
-      arabicText.textContent = ayah.text;
-
-      const translation = document.createElement("p");
-      translation.className = "translation";
-      translation.textContent = english.ayahs[index].text;
-
-      const pashtoText = document.createElement("p");
-      pashtoText.className = "translation";
-      pashtoText.style.direction = "rtl";
-      pashtoText.style.textAlign = "right";
-      pashtoText.textContent = pashto.ayahs[index].text;
-
-      verse.append(
-        numberText,
-        arabicText,
-        translation,
-        pashtoText
-      );
-
-      const audioAyah = audioAyahs[index];
-
-      if (audioAyah && audioAyah.audio) {
-        const audioLabel = document.createElement("p");
-        audioLabel.className = "audio-label";
-        audioLabel.textContent =
-          "🎧 Sheikh Abdul Rahman Al-Sudais";
-
-        const audio = document.createElement("audio");
-        audio.className = "audio-player";
-        audio.controls = true;
-        audio.preload = "none";
-        audio.src = audioAyah.audio;
-
-        audio.addEventListener("play", () => {
-          if (currentAudio && currentAudio !== audio) {
-            currentAudio.pause();
-          }
-          currentAudio = audio;
-        });
-
-        audio.addEventListener("error", () => {
-          audioLabel.textContent =
-            "Audio could not load. Check your internet.";
-        });
-
-        verse.append(audioLabel, audio);
-      } else {
-        const unavailable = document.createElement("p");
-        unavailable.className = "muted";
-        unavailable.textContent = "Audio unavailable for this Ayah.";
-        verse.appendChild(unavailable);
-      }
-
-      container.appendChild(verse);
-    });
-
-    status.textContent = audioAyahs.length
-      ? "Surah loaded • Arabic • English • Pashto • Audio ready!"
-      : "Text loaded. Audio is currently unavailable.";
-
-  } catch (error) {
-    console.error(error);
-    status.textContent =
-      "Could not load this Surah. Check your internet and retry.";
-
-    const retry = document.createElement("button");
-    retry.textContent = "Retry Surah";
-    retry.onclick = loadSurah;
-    status.appendChild(document.createElement("br"));
-    status.appendChild(retry);
-  }
-}
-
-function filterSurahs() {
-  const search = document
-    .getElementById("quranSearch")
-    .value.toLowerCase();
-
-  const select = document.getElementById("surahSelect");
-
-  Array.from(select.options).forEach(option => {
-    option.hidden =
-      !option.textContent.toLowerCase().includes(search);
-  });
-}
-
-startQuran();
-
-// SERVICE WORKER
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.log("Service worker:", error));
-  });
+/* SERVICE WORKER */
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.then(()=>console.log("Deenly service worker ready"))
+.catch(error=>console.log("Service worker error:",error));
+});
 }
 </script>
-
 </body>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js')
-      .then(() => console.log('Deenly is ready!'))
-      .catch(error => console.log('Service worker error:', error));
-  });
-}
-</script>
 </html>
