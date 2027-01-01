@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Deenly</string>
+    <string name="title_activity_main">Deenly</string>
+    <string name="package_name">com.deenly.app</string>
+    <string name="custom_url_scheme">com.deenly.app</string>
+</resources>
